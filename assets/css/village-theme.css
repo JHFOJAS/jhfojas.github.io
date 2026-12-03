@@ -1,0 +1,463 @@
+/* ============================================================
+   Alderwick village theme — shared by the resume & category pages.
+   Matches the 3D quest portfolio: dark walnut wood, antique gold,
+   forest green, aged parchment.
+   ============================================================ */
+:root {
+  --wood-deep: #2a1208;
+  --wood: #3e1c10;
+  --wood-mid: #4f2617;
+  --wood-hi: #6b3a24;
+  --gold: #c8923f;
+  --gold-hi: #f0c477;
+  --gold-deep: #8a5a24;
+  --green: #1e4228;
+  --green-deep: #0e2416;
+  --parchment: #f6e7c8;
+  --parchment-deep: #ead3a4;
+  --ink: #2b2118;
+  --ink-soft: #5a4632;
+  --sidebar: #1c241d;
+  --rust: #8c4a22;
+  --font-crest: "Cinzel", Georgia, serif;
+  --font: "Manrope", system-ui, -apple-system, sans-serif;
+  /* scale of the painted frame (frame-9slice.png, built from the village ui-info.png) */
+  --s: 0.55;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 14px;
+  background: #1a2416;
+  padding: 0 22px 70px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; }
+
+/* ---------- Village backdrop (rendered from the 3D village, no characters) ---------- */
+.village-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: url("/assets/images/village/resume-bg.webp") center 35% / cover no-repeat;
+}
+.village-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(10, 16, 10, 0.05) 0%, rgba(10, 16, 10, 0.45) 70%, rgba(8, 12, 8, 0.72) 100%),
+    linear-gradient(180deg, rgba(12, 18, 12, 0.35) 0%, rgba(12, 18, 12, 0.1) 35%, rgba(12, 18, 12, 0.55) 100%);
+}
+
+/* ---------- Header: carved wood bar with gold inlay ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  margin: 0 -22px 46px;
+  padding: 0 4%;
+  color: var(--parchment);
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0 1px, transparent 1px 5px),
+    linear-gradient(180deg, var(--wood-hi) 0%, var(--wood-mid) 22%, var(--wood) 60%, var(--wood-deep) 100%);
+  border-top: 2px solid var(--gold-deep);
+  box-shadow:
+    inset 0 1px 0 rgba(240, 196, 119, 0.35),
+    0 -2px 0 0 var(--green) inset,
+    0 -5px 0 0 var(--gold) inset,
+    0 -7px 0 0 var(--gold-deep) inset,
+    0 10px 28px rgba(0, 0, 0, 0.45);
+}
+.header-inner {
+  max-width: 1440px;
+  min-height: 84px;
+  margin: 0 auto;
+  padding-bottom: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.brand-crest {
+  width: 54px;
+  height: 49px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+}
+.brand-text { min-width: 0; }
+.brand-name {
+  display: block;
+  font: 800 19px/1.1 var(--font-crest);
+  letter-spacing: 0.5px;
+  background: linear-gradient(180deg, #fff1c7 0%, #e4b468 50%, #a66d2d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.7));
+  white-space: nowrap;
+}
+.brand-titles {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: rgba(246, 231, 200, 0.82);
+  letter-spacing: 0.2px;
+}
+.header-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+
+/* Desktop inline navigation */
+.desktop-nav { display: flex; align-items: center; justify-content: center; gap: 26px; flex: 1; min-width: 0; }
+.desktop-nav a {
+  position: relative;
+  padding: 6px 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(246, 231, 200, 0.82);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+.desktop-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold-hi), var(--gold-deep));
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+.desktop-nav a:hover { color: var(--gold-hi); }
+.desktop-nav a:hover::after, .desktop-nav a[aria-current="page"]::after { transform: scaleX(1); }
+.desktop-nav a[aria-current="page"] { color: var(--gold-hi); }
+.desktop-nav a:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 4px; border-radius: 2px; }
+
+/* Ornate plaque button (ui-button.png from the village UI) */
+.btn-ornate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 30px;
+  font: 700 11.5px var(--font-crest);
+  letter-spacing: 0.6px;
+  color: #f6e4ba;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.78);
+  background: url("/assets/images/village/ui-button.webp") center / 100% 100% no-repeat;
+  border: 0;
+  cursor: pointer;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+  transition: filter 0.15s ease, transform 0.15s ease;
+  white-space: nowrap;
+}
+.btn-ornate:hover { filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55)) brightness(1.08); }
+.btn-ornate:active { transform: scale(0.98); }
+.btn-ornate svg { width: 13px; height: 13px; }
+
+/* Burger menu (tablets, phones & narrow laptops) */
+.nav-wrap { display: none; position: relative; flex-shrink: 0; }
+.menu-toggle {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #5a3020, #3a1b0f);
+  border: 1px solid var(--gold);
+  box-shadow: inset 0 1px 0 rgba(240, 196, 119, 0.4), 0 3px 8px rgba(0, 0, 0, 0.4);
+  color: var(--gold-hi);
+  cursor: pointer;
+}
+.menu-toggle svg { width: 20px; height: 20px; }
+.menu-toggle:focus-visible, .btn-ornate:focus-visible, .nav-menu a:focus-visible {
+  outline: 2px solid var(--gold-hi);
+  outline-offset: 3px;
+}
+.nav-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 12px);
+  min-width: 240px;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--parchment);
+  border: 2px solid var(--gold-deep);
+  box-shadow: inset 0 0 0 1px var(--green), 0 16px 36px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.nav-menu.open { opacity: 1; transform: none; pointer-events: auto; }
+.nav-menu a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font: 700 12.5px var(--font-crest);
+  letter-spacing: 0.4px;
+  color: var(--green);
+}
+.nav-menu a:hover { background: rgba(200, 146, 63, 0.18); }
+.nav-menu a + a { border-top: 1px solid rgba(110, 77, 43, 0.22); }
+.nav-menu a[aria-current="page"] { background: rgba(30, 66, 40, 0.1); color: var(--rust); }
+
+/* ---------- Painted frame around the page content ----------
+   A 9-slice of the village info-panel art (frame-9slice.png): painted corners with
+   banners & gold caps, plain painted rails stretched along each edge.
+   Slices: top 200, sides 112, bottom 92 (source px), scaled by --s. */
+.frame {
+  position: relative;
+  max-width: 1180px;
+  margin: 0 auto;
+  border-style: solid;
+  border-width: calc(200px * var(--s)) calc(112px * var(--s)) calc(92px * var(--s));
+  border-image: url("/assets/images/village/frame-9slice.webp") 200 112 92 / auto / 0 stretch;
+  filter: drop-shadow(0 22px 40px rgba(0, 0, 0, 0.5));
+}
+/* The frame's top edge (200px of art) is a 52px rail plus parchment below it. Content
+   placed in the frame pulls up over that parchment so it sits right under the rail;
+   the corner banners stay visible beside it. */
+.frame > .frame-content {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(-148px * var(--s));
+}
+
+/* ---------- Parchment sheet (category pages) ---------- */
+.sheet {
+  padding: 56px 54px 64px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 250, 235, 0.7), transparent 55%),
+    radial-gradient(ellipse at 100% 100%, rgba(176, 128, 66, 0.12), transparent 50%),
+    var(--parchment);
+  box-shadow: 0 0 0 1px rgba(138, 90, 36, 0.55), 0 2px 10px rgba(60, 35, 15, 0.25);
+}
+
+/* Page intro: kicker, title, lead and a gold divider with a diamond */
+.page-hero { position: relative; text-align: center; max-width: 760px; margin: 0 auto 44px; padding-bottom: 30px; }
+.page-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 11px var(--font);
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--rust);
+}
+.page-kicker::before, .page-kicker::after { content: ""; width: 28px; height: 1px; background: var(--gold); }
+.page-title {
+  margin-top: 12px;
+  font: 800 clamp(28px, 4vw, 46px) / 1.12 var(--font-crest);
+  letter-spacing: 0.5px;
+  background: linear-gradient(180deg, #356040 0%, #1e4228 52%, #0e2416 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.page-lead { margin-top: 16px; font-size: 15px; line-height: 1.85; color: var(--ink-soft); }
+.page-hero::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 0;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold) 15%, var(--gold-hi) 50%, var(--gold) 85%, transparent);
+}
+.page-hero::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 14px;
+  height: 14px;
+  transform: translateX(-50%) rotate(45deg);
+  background: linear-gradient(135deg, var(--gold-hi), var(--gold-deep));
+  box-shadow: 0 0 0 2px var(--parchment), 0 0 0 3px var(--gold-deep);
+  z-index: 1;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  font: 700 15px var(--font-crest);
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  color: var(--green);
+}
+.section-heading::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(138, 90, 36, 0.55), transparent); }
+
+/* ---------- Image gallery (masonry columns, opens the lightbox) ---------- */
+.gallery { columns: 3 260px; column-gap: 18px; }
+.gallery-item {
+  display: block;
+  width: 100%;
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+  background: #2b2118;
+  cursor: zoom-in;
+  break-inside: avoid;
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--gold-deep), 0 0 0 3px rgba(240, 196, 119, 0.25), 0 8px 18px rgba(43, 33, 24, 0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.gallery-item img { display: block; width: 100%; height: auto; transition: transform 0.45s ease, filter 0.3s ease; }
+.gallery-item:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--gold), 0 0 0 3px rgba(240, 196, 119, 0.45), 0 14px 26px rgba(43, 33, 24, 0.35); }
+.gallery-item:hover img { transform: scale(1.03); filter: brightness(1.04); }
+.gallery-item:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+
+/* ---------- Project / concept cards ---------- */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #fbf1dc, #f1dfbb);
+  box-shadow: 0 0 0 1px var(--gold-deep), 0 0 0 3px rgba(240, 196, 119, 0.3), 0 10px 22px rgba(43, 33, 24, 0.22);
+}
+.card-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #2b2118; border-bottom: 2px solid var(--gold-deep); }
+.card-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; }
+.card:hover .card-media img { transform: scale(1.04); }
+.card-tag {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  color: #f6e4ba;
+  background: linear-gradient(180deg, #2c5a39, var(--green));
+  box-shadow: inset 0 0 0 1px rgba(240, 196, 119, 0.55), 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+.card-body { display: flex; flex-direction: column; flex: 1; gap: 10px; padding: 20px 22px 24px; }
+.card-title { font: 700 17px/1.3 var(--font-crest); color: var(--green); }
+.card-text { flex: 1; font-size: 13.5px; line-height: 1.8; color: var(--ink-soft); }
+.card-body .btn-ornate { align-self: flex-start; margin-top: 6px; }
+
+/* ---------- Lightbox ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 70px;
+  background: rgba(10, 8, 5, 0.86);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.lightbox.open { opacity: 1; pointer-events: auto; }
+.lightbox-figure { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: min(1200px, 100%); max-height: 100%; }
+.lightbox-img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 150px);
+  object-fit: contain;
+  border-radius: 4px;
+  background: #1a140e;
+  box-shadow: 0 0 0 2px var(--gold-deep), 0 0 0 5px rgba(240, 196, 119, 0.35), 0 22px 60px rgba(0, 0, 0, 0.6);
+}
+.lightbox-caption { max-width: 720px; text-align: center; color: #efe6d2; font-size: 13.5px; line-height: 1.7; }
+.lightbox-caption strong { display: block; margin-bottom: 4px; font: 700 15px var(--font-crest); color: var(--gold-hi); }
+.lightbox-count { font: 700 11px var(--font); letter-spacing: 2px; color: rgba(240, 196, 119, 0.8); }
+.lb-btn {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #5a3020, #3a1b0f);
+  border: 1px solid var(--gold);
+  color: var(--gold-hi);
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(240, 196, 119, 0.4), 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+.lb-btn svg { width: 22px; height: 22px; }
+.lb-btn:hover { filter: brightness(1.15); }
+.lb-btn:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
+.lb-close { top: 18px; right: 18px; }
+.lb-prev { left: 14px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 14px; top: 50%; transform: translateY(-50%); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1399px) {
+  .desktop-nav { gap: 20px; }
+  .desktop-nav a { font-size: 12px; }
+}
+/* Tablets, phones & narrow laptops: burger menu instead of inline links */
+@media (max-width: 1199px) {
+  .desktop-nav { display: none; }
+  .nav-wrap { display: block; }
+}
+@media (max-width: 900px) {
+  :root { --s: 0.42; }
+  .site-header { padding: 0 3%; }
+  .sheet { padding: 44px 30px 50px; }
+}
+@media (max-width: 760px) {
+  :root { --s: 0.3; }
+  body { padding: 0 10px 40px; }
+  .site-header { margin: 0 -10px 30px; padding: 0 14px; }
+  .header-inner { min-height: 74px; gap: 10px; }
+  .brand-crest { width: 42px; height: 38px; }
+  .brand-name { font-size: 15px; }
+  .brand-titles { font-size: 10px; }
+  .btn-ornate { padding: 10px 18px; font-size: 10.5px; }
+  .btn-ornate .btn-label-long { display: none; }
+  .menu-toggle { width: 38px; height: 38px; }
+  .sheet { padding: 34px 20px 40px; }
+  .gallery { column-gap: 12px; }
+  .gallery-item { margin-bottom: 12px; }
+  .lightbox { padding: 64px 12px 24px; }
+  .lb-prev, .lb-next { top: auto; bottom: 16px; transform: none; }
+  .lightbox-img { max-height: calc(100vh - 220px); }
+}
+/* Phones: crest only (no name) so the full "Back to Portfolio" button fits */
+@media (max-width: 639px) {
+  .brand-text { display: none; }
+  .site-header .btn-ornate { padding: 10px 38px 10px 34px; font-size: 10.5px; }
+  .site-header .btn-ornate .btn-label-long { display: inline; }
+}
+@media (max-width: 520px) {
+  .page-lead { font-size: 14px; }
+  .page-kicker { letter-spacing: 2.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .nav-menu, .btn-ornate, .gallery-item, .gallery-item img, .card-media img, .lightbox { transition: none; }
+}
+
+@media print {
+  body { padding: 0; background: #fff; }
+  .village-bg, .site-header, .lightbox { display: none !important; }
+  .frame { border: 0; border-image: none; filter: none; max-width: none; }
+  .frame > .frame-content { margin-top: 0; }
+}

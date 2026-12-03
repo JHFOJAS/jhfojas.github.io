@@ -1,0 +1,2341 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apogee — Propel your mission-critical data to the absolute peak</title>
+    <meta
+      name="description"
+      content="Advanced reasoning systems and predictive models built for the unknown."
+    />
+    <meta
+      property="og:title"
+      content="Apogee — Propel your mission-critical data to the absolute peak"
+    />
+    <meta
+      property="og:description"
+      content="Advanced reasoning systems and predictive models built for the unknown."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=STIX+Two+Text:wght@400&display=swap"
+    />
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://api.fontshare.com/v2/css?f[]=switzer@1&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://api.fontshare.com/v2/css?f[]=general-sans@400&display=swap"
+    />
+    <style>
+:root {
+  --font-display: 'STIX Two Text', 'Times New Roman', serif;
+  --font-ui: 'Switzer', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-label: 'General Sans', 'Switzer', 'Inter', Arial, sans-serif;
+  --font-ui-mono: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+
+  --u-ui: clamp(0.93px, calc(100vw / 1644), 1.15px);
+  --u-hero: clamp(0.74px, calc(100vw / 1644), 1.3px);
+  --u-shot: clamp(0.62px, min(calc(100vw / 1644), calc(100svh / 1033)), 1.45px);
+
+  --gutter-start: clamp(24px, 2.129vw, 56px);
+  --gutter-end: clamp(26px, 2.311vw, 60px);
+  --scene-travel: 300svh;
+
+  --color-void: #080A19;
+  --color-white: #FFFFFF;
+  --color-ink: #0A0707;
+  --color-button-solid: #E9E9E9;
+  --color-nav-surface: rgba(10, 7, 7, 0.35);
+  --color-actions-surface: rgba(0, 0, 0, 0.35);
+  --color-badge-surface: rgba(0, 0, 0, 0.3);
+  --color-text-muted: rgba(255, 255, 255, 0.8);
+
+  --glow: radial-gradient(
+    109.987% 112.486% at 50% 0%,
+    rgba(247, 127, 113, 0) 66.43%,
+    rgba(247, 127, 113, 0.5) 84.06%,
+    rgba(255, 80, 60, 1) 100%
+  );
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--color-void);
+  color: var(--color-white);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-void);
+  color: var(--color-white);
+  font-family: var(--font-ui);
+  font-weight: 450;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.85);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+.site-header {
+  position: fixed;
+  z-index: 10;
+  top: calc(29 * var(--u-ui));
+  left: 0;
+  right: 0;
+}
+
+.site-header__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--gutter-start) var(--gutter-end);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(11.57 * var(--u-ui));
+  margin-top: calc(4 * var(--u-ui));
+  text-decoration: none;
+  color: var(--color-white);
+}
+
+.brand__mark {
+  height: calc(38 * var(--u-ui));
+  width: auto;
+}
+
+.brand__name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: calc(30 * var(--u-ui));
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+.nav {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(52 * var(--u-ui));
+  min-width: calc(343 * var(--u-ui));
+  padding: 0 calc(24 * var(--u-ui));
+  gap: calc(30 * var(--u-ui));
+  border-radius: calc(11 * var(--u-ui));
+  background: var(--color-nav-surface);
+}
+
+.nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(6 * var(--u-ui));
+  font-family: var(--font-ui);
+  font-weight: 450;
+  font-size: calc(14 * var(--u-ui));
+  letter-spacing: -0.02em;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.18s ease;
+}
+
+.nav__link:hover {
+  color: var(--color-white);
+}
+
+.nav__chevron {
+  width: calc(7 * var(--u-ui));
+  height: calc(4 * var(--u-ui));
+  flex: none;
+}
+
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  height: calc(52 * var(--u-ui));
+  padding: calc(3 * var(--u-ui));
+  gap: calc(5 * var(--u-ui));
+  border-radius: calc(13 * var(--u-ui));
+  background: var(--color-actions-surface);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(46 * var(--u-ui));
+  padding: 0 calc(24 * var(--u-ui));
+  border-radius: calc(11 * var(--u-ui));
+  font-family: var(--font-ui);
+  font-weight: 450;
+  font-size: calc(14 * var(--u-ui));
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 0;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.button--ghost {
+  min-width: calc(84 * var(--u-ui));
+  background: transparent;
+  color: var(--color-white);
+}
+
+.button--ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.button--solid {
+  min-width: calc(131 * var(--u-ui));
+  background: var(--color-button-solid);
+  color: var(--color-ink);
+}
+
+.button--solid:hover {
+  background: var(--color-white);
+}
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 11px;
+  background: var(--color-nav-surface);
+  color: var(--color-white);
+  cursor: pointer;
+}
+
+.menu-toggle__bar {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform 0.2s ease;
+}
+
+.menu-toggle[aria-expanded='true'] .menu-toggle__bar:first-child {
+  transform: translateY(3.75px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded='true'] .menu-toggle__bar:last-child {
+  transform: translateY(-3.75px) rotate(-45deg);
+}
+
+.mobile-menu[hidden] {
+  display: none !important;
+}
+
+.mobile-menu__link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-family: var(--font-ui);
+  font-weight: 450;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.mobile-menu__link:hover {
+  color: var(--color-white);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mobile-menu__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mobile-menu__actions .button {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   Scene & Camera Stage
+   ========================================================================== */
+
+.scene {
+  position: relative;
+  height: calc(100svh + var(--scene-travel));
+}
+
+.scene__viewport {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: clamp(48px, 6.5svh, 76px);
+}
+
+.scene__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.scene__camera {
+  position: absolute;
+  inset: 0;
+  transform: scale(var(--cam-z, 1));
+  transform-origin: 50% 50%;
+}
+
+.scene__photo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(108.699%, 172.95svh);
+  height: auto;
+  max-width: none;
+  transform: translate(var(--cam-x, -47.957%), var(--cam-y, -80.097%));
+}
+
+.scene__glow {
+  position: absolute;
+  inset: 0;
+  background: var(--glow);
+  opacity: var(--glow-o, 1);
+}
+
+/* ==========================================================================
+   Hero Block
+   ========================================================================== */
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(30 * var(--u-hero));
+  width: calc(763 * var(--u-hero));
+  max-width: 100%;
+  transform: translateY(calc(var(--hero-out, 0) * -163 * var(--u-hero)));
+}
+
+.hero__badge {
+  padding: calc(9.86 * var(--u-ui)) calc(14.0305 * var(--u-ui));
+  border-radius: calc(5 * var(--u-ui));
+  background: var(--color-badge-surface);
+  backdrop-filter: var(--badge-backdrop, blur(calc(14.6 * var(--u-ui))));
+  opacity: var(--hero-o, 1);
+  filter: var(--hero-filter, none);
+  visibility: var(--hero-vis, visible);
+}
+
+.hero__badge-row {
+  display: flex;
+  align-items: center;
+  min-height: calc(24 * var(--u-ui));
+  gap: calc(8.1845 * var(--u-ui));
+}
+
+.hero__badge-label {
+  font-family: var(--font-label);
+  font-weight: 400;
+  font-size: calc(14.0305 * var(--u-ui));
+  line-height: calc(23.3842 * var(--u-ui));
+  letter-spacing: -0.01em;
+  color: var(--color-white);
+  white-space: nowrap;
+}
+
+.hero__title {
+  width: 100%;
+  margin: 0;
+  transform: translateX(-0.03em);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: calc(90 * var(--u-hero));
+  line-height: 0.9444;
+  letter-spacing: -0.06em;
+  text-align: center;
+  color: var(--color-white);
+  opacity: var(--hero-o, 1);
+  filter: var(--hero-filter, none);
+  visibility: var(--hero-vis, visible);
+}
+
+.hero__title .line,
+.hero__title .line__in {
+  display: block;
+}
+
+.hero__subtitle {
+  width: calc(423 * var(--u-hero));
+  margin: 0;
+  font-family: var(--font-ui);
+  font-weight: 450;
+  font-size: calc(20 * var(--u-hero));
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: var(--color-text-muted);
+  opacity: var(--hero-o, 1);
+  filter: var(--hero-filter, none);
+  visibility: var(--hero-vis, visible);
+}
+
+/* ==========================================================================
+   Intro Animation (runs once on load, cleared by .is-open)
+   ========================================================================== */
+
+@keyframes line-reveal {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+.js:not(.is-open):not(.is-instant) .site-header,
+.js:not(.is-open):not(.is-instant) .hero__badge,
+.js:not(.is-open):not(.is-instant) .hero__subtitle {
+  opacity: 0;
+}
+
+.js:not(.is-open):not(.is-instant) .hero__title .line {
+  clip-path: inset(-0.35em -0.6em -0.05em -0.6em);
+}
+
+.js:not(.is-open):not(.is-instant) .hero__title .line__in {
+  transform: translateY(100%);
+  opacity: 0;
+}
+
+.js.is-ready:not(.is-open):not(.is-instant) .site-header {
+  animation: fade-in 0.35s linear forwards;
+}
+
+.js.is-ready:not(.is-open):not(.is-instant) .hero__title .line__in {
+  animation: line-reveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.js.is-ready:not(.is-open):not(.is-instant) .hero__title .line:nth-child(1) .line__in {
+  animation-delay: 0.08s;
+}
+
+.js.is-ready:not(.is-open):not(.is-instant) .hero__title .line:nth-child(2) .line__in {
+  animation-delay: 0.21s;
+}
+
+.js.is-ready:not(.is-open):not(.is-instant) .hero__title .line:nth-child(3) .line__in {
+  animation-delay: 0.34s;
+}
+
+.js.is-ready:not(.is-open):not(.is-instant) .hero__badge,
+.js.is-ready:not(.is-open):not(.is-instant) .hero__subtitle {
+  animation: fade-in 0.35s linear 0.95s forwards;
+}
+
+.js.is-open .site-header,
+.js.is-open .hero__badge,
+.js.is-open .hero__subtitle,
+.js.is-open .hero__title .line,
+.js.is-open .hero__title .line__in,
+.js.is-instant .site-header,
+.js.is-instant .hero__badge,
+.js.is-instant .hero__subtitle,
+.js.is-instant .hero__title .line,
+.js.is-instant .hero__title .line__in {
+  clip-path: none;
+  animation: none;
+}
+
+.js.is-instant .site-header,
+.js.is-instant .hero__badge,
+.js.is-instant .hero__subtitle,
+.js.is-instant .hero__title .line__in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Scope will-change strictly to active scroll movement */
+:root.is-moving .scene__camera,
+:root.is-moving .scene__photo,
+:root.is-moving .scene__glow,
+:root.is-moving .hero__content,
+:root.is-moving .hero__badge,
+:root.is-moving .hero__title,
+:root.is-moving .hero__subtitle,
+:root.is-moving .pill,
+:root.is-moving .platform__title,
+:root.is-moving .shot {
+  will-change: transform, opacity, filter;
+}
+
+/* ==========================================================================
+   Product Frame
+   ========================================================================== */
+
+.platform__content {
+  position: absolute;
+  left: 50%;
+  top: 20.813%;
+  width: calc(901 * var(--u-shot));
+  transform: translateX(-50%);
+  opacity: var(--plat-o, 1);
+  visibility: var(--plat-vis, hidden);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pill,
+.platform__title {
+  transform: translateX(calc(-8.25 * var(--u-shot)))
+    translateY(calc((1 - var(--plat-text-p, 1)) * 638 * var(--u-shot)));
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(138 * var(--u-shot));
+  gap: calc(10 * var(--u-shot));
+  padding: calc(12 * var(--u-shot)) calc(16 * var(--u-shot));
+  border-radius: calc(6 * var(--u-shot));
+  background: rgba(10, 7, 7, 0.35);
+  font-family: var(--font-ui);
+  font-weight: 450;
+  font-size: calc(12 * var(--u-shot));
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--color-white);
+}
+
+.pill__dot {
+  width: calc(4 * var(--u-shot));
+  height: calc(4 * var(--u-shot));
+  border-radius: 50%;
+  background: var(--color-white);
+  flex: none;
+}
+
+.platform__title {
+  width: calc(469 * var(--u-shot));
+  margin: calc(39 * var(--u-shot)) 0 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: calc(48 * var(--u-shot));
+  line-height: 0.9583;
+  letter-spacing: -0.06em;
+  text-align: center;
+  color: var(--color-white);
+}
+
+/* Product Window */
+
+.shot {
+  position: relative;
+  width: calc(901 * var(--u-shot));
+  height: calc(680 * var(--u-shot));
+  margin-top: calc(50 * var(--u-shot));
+  transform: translateY(calc((1 - var(--plat-shot-p, 1)) * 555 * var(--u-shot)));
+}
+
+.shot__window {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(7 * var(--u-shot));
+}
+
+.shot__window::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(900 * var(--u-shot));
+  height: 100%;
+  border-radius: calc(7 * var(--u-shot));
+  background: rgba(17, 16, 15, 0.35);
+  backdrop-filter: blur(calc(49.25 * var(--u-shot)));
+  z-index: 0;
+}
+
+/* Browser Toolbar */
+
+.shot__toolbar {
+  position: relative;
+  z-index: 1;
+  width: calc(899.24 * var(--u-shot));
+  height: calc(37.23 * var(--u-shot));
+  border-radius: calc(7.025 * var(--u-shot)) calc(7.025 * var(--u-shot)) 0 0;
+  background: #191C1F;
+}
+
+.shot__lights {
+  position: absolute;
+  left: calc(14.75 * var(--u-shot));
+  top: calc(14.05 * var(--u-shot));
+  display: flex;
+  align-items: center;
+  gap: calc(5.62 * var(--u-shot));
+}
+
+.shot__light {
+  width: calc(8.4304 * var(--u-shot));
+  height: calc(8.4304 * var(--u-shot));
+  border-radius: 50%;
+}
+
+.shot__light--red {
+  background: #EE6A5F;
+}
+
+.shot__light--yellow {
+  background: #F5BD4F;
+}
+
+.shot__light--green {
+  background: #61C454;
+}
+
+.shot__sidebar {
+  position: absolute;
+  left: calc(69.35 * var(--u-shot));
+  top: calc(12.91 * var(--u-shot));
+  width: calc(13.75 * var(--u-shot));
+  height: calc(10.74 * var(--u-shot));
+}
+
+.shot__history {
+  position: absolute;
+  left: calc(94.14 * var(--u-shot));
+  top: calc(8.43 * var(--u-shot));
+  display: flex;
+  align-items: center;
+}
+
+.shot__tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(23.18 * var(--u-shot));
+  height: calc(19.67 * var(--u-shot));
+}
+
+.shot__tool-btn svg {
+  width: calc(11 * var(--u-shot));
+  height: calc(11 * var(--u-shot));
+}
+
+.shot__history .shot__tool-btn svg {
+  width: calc(7 * var(--u-shot));
+  height: calc(10 * var(--u-shot));
+}
+
+.shot__address {
+  position: absolute;
+  left: calc(238.86 * var(--u-shot));
+  top: calc(8.43 * var(--u-shot));
+  width: calc(421.52 * var(--u-shot));
+  height: calc(19.67 * var(--u-shot));
+}
+
+.shot__shield {
+  position: absolute;
+  left: calc(6.75 * var(--u-shot));
+  top: calc(4.11 * var(--u-shot));
+  width: calc(9.69 * var(--u-shot));
+  height: calc(11.78 * var(--u-shot));
+}
+
+.shot__url-plate {
+  position: absolute;
+  left: calc(29.51 * var(--u-shot));
+  top: 0;
+  width: calc(362.99 * var(--u-shot));
+  height: calc(19.67 * var(--u-shot));
+  border-radius: calc(4.215 * var(--u-shot));
+  background: #0C0F12;
+}
+
+.shot__url-inner {
+  position: absolute;
+  left: calc(155.14 * var(--u-shot));
+  top: calc(4.5 * var(--u-shot));
+  display: flex;
+  align-items: center;
+  gap: calc(4.5 * var(--u-shot));
+}
+
+.shot__lock {
+  width: calc(5.5 * var(--u-shot));
+  height: calc(8.03 * var(--u-shot));
+}
+
+.shot__url-text {
+  font-family: var(--font-ui-mono);
+  font-weight: 400;
+  font-size: calc(9.1329 * var(--u-shot));
+  line-height: 1.1;
+  letter-spacing: -0.004em;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.shot__reload {
+  position: absolute;
+  left: calc(351.28 * var(--u-shot));
+  top: calc(5.62 * var(--u-shot));
+  width: calc(7.27 * var(--u-shot));
+  height: calc(8.86 * var(--u-shot));
+}
+
+.shot__tools {
+  position: absolute;
+  left: calc(780.97 * var(--u-shot));
+  top: calc(8.43 * var(--u-shot));
+  display: flex;
+  align-items: center;
+  gap: calc(5.62 * var(--u-shot));
+}
+
+/* Dashboard Nav */
+
+.dash-nav {
+  position: absolute;
+  left: 0;
+  top: calc(48 * var(--u-shot));
+  width: calc(901 * var(--u-shot));
+  height: calc(29 * var(--u-shot));
+  z-index: 1;
+  background:
+    linear-gradient(to right, #FFF calc(102 * var(--u-shot)), transparent calc(102 * var(--u-shot))) bottom left / 100% 1px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)) bottom left / 100% 1px no-repeat;
+}
+
+.dash-nav__items {
+  position: absolute;
+  left: calc(20 * var(--u-shot));
+  top: 0;
+  height: 100%;
+}
+
+.dash-nav__item {
+  position: absolute;
+  left: calc(var(--x) * var(--u-shot));
+  top: calc(4 * var(--u-shot));
+  display: inline-flex;
+  align-items: center;
+  gap: calc(6 * var(--u-shot));
+  font-family: var(--font-ui);
+  font-weight: 450;
+  font-size: calc(10 * var(--u-shot));
+  line-height: 1;
+  color: var(--color-white);
+  text-decoration: none;
+  opacity: 0.5;
+  white-space: nowrap;
+}
+
+.dash-nav__item.is-active {
+  opacity: 1;
+}
+
+.dash-nav__icon {
+  width: calc(13 * var(--u-shot));
+  height: calc(13 * var(--u-shot));
+  flex: none;
+}
+
+.dash-nav__user {
+  position: absolute;
+  left: calc(820 * var(--u-shot));
+  top: calc(1 * var(--u-shot));
+  display: inline-flex;
+  align-items: center;
+  gap: calc(6 * var(--u-shot));
+}
+
+.dash-nav__avatar-wrap {
+  position: relative;
+  width: calc(18.69 * var(--u-shot));
+  height: calc(18.69 * var(--u-shot));
+  flex: none;
+}
+
+.dash-nav__avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.dash-nav__status {
+  position: absolute;
+  left: calc(15.57 * var(--u-shot));
+  top: calc(1.56 * var(--u-shot));
+  width: calc(3.43 * var(--u-shot));
+  height: calc(3.43 * var(--u-shot));
+  border-radius: 50%;
+  background: #A6FB89;
+}
+
+.dash-nav__username {
+  font-family: var(--font-ui);
+  font-weight: 450;
+  font-size: calc(10 * var(--u-shot));
+  line-height: 1;
+  color: var(--color-white);
+  white-space: nowrap;
+}
+
+/* Dashboard Tabs */
+
+.dash-tabs {
+  position: absolute;
+  left: calc(22 * var(--u-shot));
+  top: calc(110 * var(--u-shot));
+  z-index: 1;
+}
+
+.dash-tab {
+  position: absolute;
+  left: calc(var(--x) * var(--u-shot));
+  top: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-ui);
+  font-weight: 450;
+  font-size: calc(40 * var(--u-shot));
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--color-white);
+  opacity: 0.4;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dash-tab.is-active {
+  opacity: 1;
+}
+
+/* Dashboard Cards */
+
+.card {
+  position: absolute;
+  z-index: 1;
+  border-radius: calc(23 * var(--u-shot));
+  background: rgba(17, 16, 15, 0.35);
+}
+
+.card--revenue {
+  left: calc(20 * var(--u-shot));
+  top: calc(177 * var(--u-shot));
+  width: calc(282 * var(--u-shot));
+  height: calc(247 * var(--u-shot));
+}
+
+.card--leads {
+  left: calc(310 * var(--u-shot));
+  top: calc(177 * var(--u-shot));
+  width: calc(282 * var(--u-shot));
+  height: calc(247 * var(--u-shot));
+}
+
+.card--sales {
+  left: calc(600 * var(--u-shot));
+  top: calc(177 * var(--u-shot));
+  width: calc(282 * var(--u-shot));
+  height: calc(247 * var(--u-shot));
+}
+
+.card--log {
+  left: calc(21 * var(--u-shot));
+  top: calc(433 * var(--u-shot));
+  width: calc(426 * var(--u-shot));
+  height: calc(247 * var(--u-shot));
+}
+
+.card--trajectory {
+  left: calc(456 * var(--u-shot));
+  top: calc(433 * var(--u-shot));
+  width: calc(426 * var(--u-shot));
+  height: calc(247 * var(--u-shot));
+}
+
+.card__title {
+  position: absolute;
+  left: calc(20 * var(--u-shot));
+  top: calc(21 * var(--u-shot));
+  margin: 0;
+  font-family: var(--font-ui);
+  font-weight: 450;
+  font-size: calc(14 * var(--u-shot));
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--color-white);
+}
+
+.card__figure {
+  position: absolute;
+  left: calc(20 * var(--u-shot));
+  top: calc(55 * var(--u-shot));
+  margin: 0;
+  font-family: var(--font-ui);
+  font-weight: 450;
+  font-size: calc(32 * var(--u-shot));
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--color-white);
+  white-space: nowrap;
+}
+
+.card__cents {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.card__delta {
+  position: absolute;
+  left: calc(20 * var(--u-shot));
+  top: calc(98 * var(--u-shot));
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--u-shot));
+  white-space: nowrap;
+}
+
+.card__tag {
+  display: inline-flex;
+  align-items: center;
+  padding: calc(4 * var(--u-shot)) calc(5 * var(--u-shot));
+  border-radius: calc(4 * var(--u-shot));
+  background: rgba(255, 255, 255, 0.2);
+  font-family: var(--font-ui);
+  font-weight: 450;
+  font-size: calc(10 * var(--u-shot));
+  line-height: 1;
+  color: var(--color-white);
+}
+
+.card__note {
+  font-family: var(--font-ui);
+  font-weight: 450;
+  font-size: calc(10 * var(--u-shot));
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.stat {
+  position: absolute;
+  left: calc(var(--x) * var(--u-shot));
+  top: calc(55 * var(--u-shot));
+  display: flex;
+  flex-direction: column;
+  gap: calc(6 * var(--u-shot));
+}
+
+.stat__label {
+  font-family: var(--font-ui);
+  font-weight: 450;
+  font-size: calc(10 * var(--u-shot));
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.4);
+  white-space: nowrap;
+}
+
+.stat__value {
+  font-family: var(--font-ui);
+  font-weight: 450;
+  font-size: calc(14 * var(--u-shot));
+  line-height: 1;
+  color: var(--color-white);
+  white-space: nowrap;
+}
+
+.stat__value--sm {
+  font-size: calc(10 * var(--u-shot));
+}
+
+.chart-area {
+  position: absolute;
+  left: calc(19 * var(--u-shot));
+  top: calc(148 * var(--u-shot));
+  width: calc(245.5 * var(--u-shot));
+  height: calc(69.5 * var(--u-shot));
+}
+
+.chart-axis {
+  position: absolute;
+  left: calc(19 * var(--u-shot));
+  top: calc(223 * var(--u-shot));
+  width: calc(245.5 * var(--u-shot));
+  height: calc(10 * var(--u-shot));
+}
+
+.chart-axis span {
+  position: absolute;
+  left: calc(var(--x) * var(--u-shot));
+  top: 0;
+  font-family: var(--font-ui);
+  font-weight: 450;
+  font-size: calc(7 * var(--u-shot));
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.8);
+  white-space: nowrap;
+}
+
+.chart-dots {
+  position: absolute;
+  left: calc(21 * var(--u-shot));
+  top: calc(120 * var(--u-shot));
+  width: calc(238 * var(--u-shot));
+  height: calc(109 * var(--u-shot));
+}
+
+.chart-bars {
+  position: absolute;
+  left: calc(17 * var(--u-shot));
+  top: calc(110 * var(--u-shot));
+  width: calc(246 * var(--u-shot));
+  height: calc(120 * var(--u-shot));
+}
+
+.log-list {
+  position: absolute;
+  left: calc(20 * var(--u-shot));
+  top: calc(54 * var(--u-shot));
+  width: calc(391 * var(--u-shot));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: calc(7 * var(--u-shot));
+}
+
+.log-row {
+  display: flex;
+  align-items: center;
+  height: calc(20 * var(--u-shot));
+  gap: calc(8 * var(--u-shot));
+  font-family: var(--font-ui);
+  font-weight: 450;
+  font-size: calc(10 * var(--u-shot));
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.log-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0 calc(6 * var(--u-shot));
+  border-radius: calc(4 * var(--u-shot));
+  background: rgba(255, 255, 255, 0.07);
+  font-size: calc(10 * var(--u-shot));
+  color: rgba(255, 255, 255, 0.4);
+  flex: none;
+}
+
+.log-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.log-done {
+  margin-left: auto;
+  color: var(--color-white);
+  flex: none;
+}
+
+.trajectory-stats {
+  position: absolute;
+  left: calc(20 * var(--u-shot));
+  top: calc(57 * var(--u-shot));
+}
+
+.trajectory-stats .stat {
+  top: 0;
+}
+
+/* ==========================================================================
+   Responsive Breakpoint (900px)
+   ========================================================================== */
+
+@keyframes tablet-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --u-ui: 1px;
+    --tablet-gutter: clamp(24px, 4vw, 36px);
+    --gutter-start: var(--tablet-gutter);
+    --gutter-end: var(--tablet-gutter);
+    --u-shot: calc(
+      min(
+        calc(100vw - 2 * var(--tablet-gutter)),
+        calc((100svh - 330px) * 1.325)
+      ) / 901
+    );
+  }
+
+  .site-header {
+    top: 20px;
+  }
+
+  .nav,
+  .header-actions {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .mobile-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: min(360px, calc(100% - 2 * var(--tablet-gutter)));
+    margin: 10px var(--tablet-gutter) 0 auto;
+    padding: 14px;
+    border-radius: 13px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(8, 10, 25, 0.78);
+    backdrop-filter: blur(14.6px);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+    transform-origin: top right;
+    animation: tablet-menu-in 0.2s ease-out both;
+  }
+
+  .scene__viewport {
+    padding-inline: var(--tablet-gutter);
+    padding-bottom: clamp(32px, 6.5svh, 64px);
+  }
+
+  .hero__content {
+    width: 100%;
+    gap: clamp(20px, 3svh, 26px);
+  }
+
+  .hero__title {
+    font-size: clamp(38px, 10.2vw, 68px);
+    transform: translateX(-0.03em);
+  }
+
+  .hero__subtitle {
+    width: 100%;
+    max-width: 423px;
+    font-size: clamp(15px, 4.2vw, 20px);
+  }
+
+  .platform__content {
+    top: clamp(88px, 11svh, 132px);
+    width: calc(100% - 2 * var(--tablet-gutter));
+  }
+
+  .pill,
+  .platform__title {
+    transform: translateX(0)
+      translateY(calc((1 - var(--plat-text-p, 1)) * 638 * var(--u-shot)));
+  }
+
+  .pill {
+    min-width: 138px;
+    padding: 11px 16px;
+    border-radius: 6px;
+    font-size: 12px;
+  }
+
+  .platform__title {
+    width: min(500px, 100%);
+    margin-top: clamp(22px, 3svh, 30px);
+    font-size: clamp(31px, 5.2vw, 42px);
+  }
+
+  .shot {
+    margin-top: clamp(28px, 4svh, 42px);
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  :root {
+    --scene-travel: 120svh;
+  }
+}
+
+</style>
+    
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="#top" aria-label="Apogee home">
+          <img
+            class="brand__mark"
+            src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260827_143409_1ebd6100-3363-446f-a8c6-10d3baa4760f.png"
+            alt=""
+            aria-hidden="true"
+          />
+          <span class="brand__name">Apogee</span>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <a class="nav__link" href="#platform">
+            <span>Platform</span>
+            <svg
+              class="nav__chevron"
+              viewBox="-0.5 -0.5 7 4"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M0 0L3 3L6 0"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+          <a class="nav__link" href="#pricing">Pricing</a>
+          <a class="nav__link" href="#resourses">Resourses</a>
+          <a class="nav__link" href="#blog">Blog</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="button button--ghost" href="#login">Login</a>
+          <a class="button button--solid" href="#book-demo">Book a demo</a>
+        </div>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Menu"
+        >
+          <span class="menu-toggle__bar" aria-hidden="true"></span>
+          <span class="menu-toggle__bar" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" hidden>
+        <a class="mobile-menu__link" href="#platform">Platform</a>
+        <a class="mobile-menu__link" href="#pricing">Pricing</a>
+        <a class="mobile-menu__link" href="#resourses">Resourses</a>
+        <a class="mobile-menu__link" href="#blog">Blog</a>
+        <div class="mobile-menu__actions">
+          <a class="button button--ghost" href="#login">Login</a>
+          <a class="button button--solid" href="#book-demo">Book a demo</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="scene" id="scene" aria-label="Apogee hero and platform preview">
+        <div class="scene__viewport">
+          <div class="scene__backdrop" aria-hidden="true">
+            <div class="scene__camera">
+              <img
+                class="scene__photo"
+                src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260827_001417_948d6b75-1610-4ebb-b816-95ded6e27ce1.png"
+                alt=""
+                aria-hidden="true"
+                decoding="async"
+                fetchpriority="high"
+              />
+            </div>
+            <div class="scene__glow"></div>
+          </div>
+
+          <div class="hero__content">
+            <div class="hero__badge">
+              <div class="hero__badge-row">
+                <span class="hero__badge-label">Created by: J. Harley</span>
+              </div>
+            </div>
+
+            <h1 class="hero__title">
+              <span class="line"><span class="line__in">Propel your&nbsp;</span></span>
+              <span class="line"><span class="line__in">mission-critical data to&nbsp;</span></span>
+              <span class="line"><span class="line__in">the absolute peak</span></span>
+            </h1>
+
+            <p class="hero__subtitle">
+              Advanced reasoning systems and predictive models built for the unknown
+            </p>
+          </div>
+
+          <div class="platform__content" id="platform">
+            <div class="pill">
+              <span class="pill__dot" aria-hidden="true"></span>
+              <span>Live Data Stream</span>
+            </div>
+
+            <h2 class="platform__title">
+              Ascend beyond limits with intelligent predictive infrastructure
+            </h2>
+
+            <div class="shot">
+              <div class="shot__window">
+                <div class="shot__toolbar" aria-hidden="true">
+                  <div class="shot__lights">
+                    <span class="shot__light shot__light--red"></span>
+                    <span class="shot__light shot__light--yellow"></span>
+                    <span class="shot__light shot__light--green"></span>
+                  </div>
+
+                  <svg
+                    class="shot__sidebar"
+                    viewBox="0 0 15 12"
+                    fill="none"
+                  >
+                    <rect
+                      x="0.75"
+                      y="0.75"
+                      width="13.5"
+                      height="10.5"
+                      rx="1.8"
+                      stroke="white"
+                      stroke-opacity="0.5"
+                      stroke-width="1"
+                    />
+                    <line
+                      x1="4.75"
+                      y1="0.75"
+                      x2="4.75"
+                      y2="11.25"
+                      stroke="white"
+                      stroke-opacity="0.5"
+                      stroke-width="1"
+                    />
+                    <line
+                      x1="2.2"
+                      y1="3.4"
+                      x2="3.3"
+                      y2="3.4"
+                      stroke="white"
+                      stroke-opacity="0.5"
+                      stroke-width="1"
+                      stroke-linecap="round"
+                    />
+                    <line
+                      x1="2.2"
+                      y1="5.4"
+                      x2="3.3"
+                      y2="5.4"
+                      stroke="white"
+                      stroke-opacity="0.5"
+                      stroke-width="1"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+
+                  <div class="shot__history">
+                    <span class="shot__tool-btn">
+                      <svg viewBox="0 0 10 12" width="7" height="10" fill="none">
+                        <path
+                          d="M7 1.5L2.5 6L7 10.5"
+                          stroke="white"
+                          stroke-opacity="0.5"
+                          stroke-width="1"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                    <span class="shot__tool-btn">
+                      <svg viewBox="0 0 10 12" width="7" height="10" fill="none">
+                        <path
+                          d="M3 1.5L7.5 6L3 10.5"
+                          stroke="white"
+                          stroke-opacity="0.28"
+                          stroke-width="1"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  </div>
+
+                  <div class="shot__address">
+                    <svg class="shot__shield" viewBox="0 0 11 13" fill="none">
+                      <path
+                        d="M5.5 0.9L9.8 2.5V6.1C9.8 8.9 7.9 11.1 5.5 12.1C3.1 11.1 1.2 8.9 1.2 6.1V2.5L5.5 0.9Z"
+                        stroke="white"
+                        stroke-opacity="0.5"
+                        stroke-width="1"
+                        stroke-linejoin="round"
+                      />
+                      <line
+                        x1="5.5"
+                        y1="1.1"
+                        x2="5.5"
+                        y2="11.9"
+                        stroke="white"
+                        stroke-opacity="0.35"
+                        stroke-width="1"
+                      />
+                    </svg>
+
+                    <div class="shot__url-plate">
+                      <div class="shot__url-inner">
+                        <svg class="shot__lock" viewBox="0 0 7 10" fill="none">
+                          <rect
+                            x="0.9"
+                            y="4.1"
+                            width="5.2"
+                            height="4.6"
+                            rx="1"
+                            stroke="white"
+                            stroke-opacity="0.5"
+                            stroke-width="1"
+                          />
+                          <path
+                            d="M2 4.1V2.7C2 1.8 2.7 1.1 3.5 1.1C4.3 1.1 5 1.8 5 2.7V4.1"
+                            stroke="white"
+                            stroke-opacity="0.5"
+                            stroke-width="1"
+                            stroke-linecap="round"
+                          />
+                        </svg>
+                        <span class="shot__url-text">apogee.ai</span>
+                      </div>
+
+                      <svg class="shot__reload" viewBox="0 0 9 10" fill="none">
+                        <path
+                          d="M7.6 4.4A3.3 3.3 0 1 0 7.1 7.3"
+                          stroke="white"
+                          stroke-opacity="0.5"
+                          stroke-width="1"
+                          stroke-linecap="round"
+                        />
+                        <path
+                          d="M7.8 2.2V4.5H5.5"
+                          stroke="white"
+                          stroke-opacity="0.5"
+                          stroke-width="1"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </div>
+                  </div>
+
+                  <div class="shot__tools">
+                    <span class="shot__tool-btn">
+                      <svg viewBox="0 0 12 12" width="11" height="11" fill="none">
+                        <circle
+                          cx="6"
+                          cy="6"
+                          r="4.7"
+                          stroke="white"
+                          stroke-opacity="0.5"
+                          stroke-width="1"
+                        />
+                        <path
+                          d="M6 3.5V7.9M4.2 6.2L6 8L7.8 6.2"
+                          stroke="white"
+                          stroke-opacity="0.5"
+                          stroke-width="1"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                    <span class="shot__tool-btn">
+                      <svg viewBox="0 0 12 13" width="10" height="11" fill="none">
+                        <path
+                          d="M6 1.2V7.6M3.8 3.4L6 1.2L8.2 3.4"
+                          stroke="white"
+                          stroke-opacity="0.5"
+                          stroke-width="1"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M2.4 5.8V10.8C2.4 11.2 2.8 11.6 3.2 11.6H8.8C9.2 11.6 9.6 11.2 9.6 10.8V5.8"
+                          stroke="white"
+                          stroke-opacity="0.5"
+                          stroke-width="1"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                    <span class="shot__tool-btn">
+                      <svg viewBox="0 0 12 12" width="10" height="10" fill="none">
+                        <path
+                          d="M6 1.8V10.2M1.8 6H10.2"
+                          stroke="white"
+                          stroke-opacity="0.5"
+                          stroke-width="1"
+                          stroke-linecap="round"
+                        />
+                      </svg>
+                    </span>
+                    <span class="shot__tool-btn">
+                      <svg viewBox="0 0 13 12" width="11" height="10" fill="none">
+                        <rect
+                          x="1.2"
+                          y="3.1"
+                          width="7.4"
+                          height="7.4"
+                          rx="1.2"
+                          stroke="white"
+                          stroke-opacity="0.5"
+                          stroke-width="1"
+                        />
+                        <path
+                          d="M4.2 3.1V2.2C4.2 1.6 4.7 1.1 5.3 1.1H10.3C10.9 1.1 11.4 1.6 11.4 2.2V7.2C11.4 7.8 10.9 8.3 10.3 8.3H8.6"
+                          stroke="white"
+                          stroke-opacity="0.5"
+                          stroke-width="1"
+                          stroke-linecap="round"
+                        />
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+
+                <nav class="dash-nav" aria-label="Product">
+                  <div class="dash-nav__items">
+                    <a
+                      class="dash-nav__item is-active"
+                      href="#dashboard"
+                      style="--x: 0"
+                    >
+                      <svg class="dash-nav__icon" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+                        <rect x="1.5" y="1.5" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1" />
+                        <rect x="7.5" y="1.5" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1" />
+                        <rect x="1.5" y="7.5" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1" />
+                        <rect x="7.5" y="7.5" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1" />
+                      </svg>
+                      <span>Dashboard</span>
+                    </a>
+                    <a class="dash-nav__item" href="#data" style="--x: 89">
+                      <svg class="dash-nav__icon" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+                        <ellipse cx="6.5" cy="3.2" rx="4.2" ry="1.6" stroke="currentColor" stroke-width="1" />
+                        <path d="M2.3 3.2V6.5C2.3 7.4 4.2 8.1 6.5 8.1C8.8 8.1 10.7 7.4 10.7 6.5V3.2" stroke="currentColor" stroke-width="1" />
+                        <path d="M2.3 6.5V9.8C2.3 10.7 4.2 11.4 6.5 11.4C8.8 11.4 10.7 10.7 10.7 9.8V6.5" stroke="currentColor" stroke-width="1" />
+                      </svg>
+                    <span>Data</span>
+                    </a>
+                    <a class="dash-nav__item" href="#network" style="--x: 150">
+                      <svg class="dash-nav__icon" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+                        <circle cx="6.5" cy="6.5" r="4.8" stroke="currentColor" stroke-width="1" />
+                        <ellipse cx="6.5" cy="6.5" rx="2.2" ry="4.8" stroke="currentColor" stroke-width="1" />
+                        <line x1="1.8" y1="6.5" x2="11.2" y2="6.5" stroke="currentColor" stroke-width="1" />
+                      </svg>
+                      <span>Network</span>
+                    </a>
+                    <a class="dash-nav__item" href="#analytics" style="--x: 227">
+                      <svg class="dash-nav__icon" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+                        <path d="M2 9.5L5 6.3L7.6 8.3L11 3.8" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M9.2 3.8H11V5.6" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                      <span>Analytics</span>
+                    </a>
+                    <a class="dash-nav__item" href="#setting" style="--x: 307">
+                      <svg class="dash-nav__icon" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+                        <circle cx="6.5" cy="6.5" r="1.8" stroke="currentColor" stroke-width="1" />
+                        <path d="M6.5 1.8V2.8M6.5 10.2V11.2M1.8 6.5H2.8M10.2 6.5H11.2M3.2 3.2L3.9 3.9M9.1 9.1L9.8 9.8M9.8 3.2L9.1 3.9M3.9 9.1L3.2 9.8" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+                      </svg>
+                      <span>Setting</span>
+                    </a>
+                  </div>
+
+                  <div class="dash-nav__user">
+                    <div class="dash-nav__avatar-wrap">
+                      <img
+                        class="dash-nav__avatar"
+                        src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260827_001457_3aac5e0c-eb57-4743-867b-c738490ef2a3.png"
+                        alt=""
+                        aria-hidden="true"
+                      />
+                      <span class="dash-nav__status" aria-hidden="true"></span>
+                    </div>
+                    <span class="dash-nav__username">Jane D.</span>
+                  </div>
+                </nav>
+
+                <div class="dash-tabs" role="tablist" aria-label="Dashboard scope">
+                  <button
+                    class="dash-tab is-active"
+                    type="button"
+                    role="tab"
+                    aria-selected="true"
+                    style="--x: 0"
+                  >
+                    Global
+                  </button>
+                  <button
+                    class="dash-tab"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    style="--x: 142"
+                  >
+                    Cluster
+                  </button>
+                  <button
+                    class="dash-tab"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    style="--x: 300"
+                  >
+                    Insights
+                  </button>
+                </div>
+
+                <article class="card card--revenue">
+                  <h3 class="card__title">Revenue</h3>
+                  <p class="card__figure">
+                    $14,205,890<span class="card__cents">.00</span>
+                  </p>
+                  <div class="card__delta">
+                    <span class="card__tag">+32.4%</span>
+                    <span class="card__note">vs. previous period ($10.7M)</span>
+                  </div>
+
+                  <svg
+                    class="chart-area"
+                    viewBox="0 0 245.5 69.5"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient
+                        id="revenue-area-fill"
+                        x1="0"
+                        y1="6"
+                        x2="0"
+                        y2="68"
+                        gradientUnits="userSpaceOnUse"
+                      >
+                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22" />
+                        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <line x1="11.5" y1="0" x2="11.5" y2="69.5" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1" />
+                    <line x1="66.5" y1="0" x2="66.5" y2="69.5" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1" />
+                    <line x1="121.5" y1="0" x2="121.5" y2="69.5" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1" />
+                    <line x1="176.5" y1="0" x2="176.5" y2="69.5" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1" />
+                    <line x1="231.5" y1="0" x2="231.5" y2="69.5" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1" />
+                    <line
+                      x1="0"
+                      y1="66"
+                      x2="245.5"
+                      y2="66"
+                      stroke="#FFFFFF"
+                      stroke-opacity="0.2"
+                      stroke-width="1"
+                      stroke-dasharray="5 5"
+                    />
+                    <path
+                      d="M0 53L28 45L54 48L86 31L116 36L146 21L176 26L210 11L245.5 6V69.5H0Z"
+                      fill="url(#revenue-area-fill)"
+                    />
+                    <path
+                      d="M0 53L28 45L54 48L86 31L116 36L146 21L176 26L210 11L245.5 6"
+                      stroke="#FFFFFF"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+
+                  <div class="chart-axis" aria-hidden="true">
+                    <span style="--x: 3">10:00</span>
+                    <span style="--x: 59">12:00</span>
+                    <span style="--x: 114">14:00</span>
+                    <span style="--x: 169">16:00</span>
+                    <span style="--x: 223">16:00</span>
+                  </div>
+                </article>
+
+                <article class="card card--leads">
+                  <h3 class="card__title">Leads</h3>
+                  <div class="stat" style="--x: 20">
+                    <span class="stat__label">Total Generated</span>
+                    <span class="stat__value">84,592</span>
+                  </div>
+                  <div class="stat" style="--x: 128">
+                    <span class="stat__label">AI-Qualified (AQI)</span>
+                    <span class="stat__value">94.2%</span>
+                  </div>
+
+                  <svg
+                    class="chart-dots"
+                    viewBox="0 0 238 109"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <!-- 12 cols (x pitch 21, start 3.5) x 7 rows (y pitch 17, start 3.5), r=3.5 -->
+                    <circle cx="3.5" cy="3.5" r="3.5" fill="#FFFFFF" fill-opacity="0.12" />
+                    <circle cx="24.5" cy="3.5" r="3.5" fill="#FFFFFF" fill-opacity="0.18" />
+                    <circle cx="45.5" cy="3.5" r="3.5" fill="#FFFFFF" fill-opacity="0.28" />
+                    <circle cx="66.5" cy="3.5" r="3.5" fill="#FFFFFF" fill-opacity="0.16" />
+                    <circle cx="87.5" cy="3.5" r="3.5" fill="#FFFFFF" fill-opacity="0.42" />
+                    <circle cx="108.5" cy="3.5" r="3.5" fill="#FFFFFF" fill-opacity="0.22" />
+                    <circle cx="129.5" cy="3.5" r="3.5" fill="#FFFFFF" fill-opacity="0.54" />
+                    <circle cx="150.5" cy="3.5" r="3.5" fill="#FFFFFF" fill-opacity="0.32" />
+                    <circle cx="171.5" cy="3.5" r="3.5" fill="#FFFFFF" fill-opacity="0.68" />
+                    <circle cx="192.5" cy="3.5" r="3.5" fill="#FFFFFF" fill-opacity="0.82" />
+                    <circle cx="213.5" cy="3.5" r="3.5" fill="#FFFFFF" fill-opacity="0.92" />
+                    <circle cx="234.5" cy="3.5" r="3.5" fill="#FFFFFF" fill-opacity="0.74" />
+
+                    <circle cx="3.5" cy="20.5" r="3.5" fill="#FFFFFF" fill-opacity="0.18" />
+                    <circle cx="24.5" cy="20.5" r="3.5" fill="#FFFFFF" fill-opacity="0.3" />
+                    <circle cx="45.5" cy="20.5" r="3.5" fill="#FFFFFF" fill-opacity="0.44" />
+                    <circle cx="66.5" cy="20.5" r="3.5" fill="#FFFFFF" fill-opacity="0.28" />
+                    <circle cx="87.5" cy="20.5" r="3.5" fill="#FFFFFF" fill-opacity="0.58" />
+                    <circle cx="108.5" cy="20.5" r="3.5" fill="#FFFFFF" fill-opacity="0.38" />
+                    <circle cx="129.5" cy="20.5" r="3.5" fill="#FFFFFF" fill-opacity="0.72" />
+                    <circle cx="150.5" cy="20.5" r="3.5" fill="#FFFFFF" fill-opacity="0.48" />
+                    <circle cx="171.5" cy="20.5" r="3.5" fill="#FFFFFF" fill-opacity="0.86" />
+                    <circle cx="192.5" cy="20.5" r="3.5" fill="#FFFFFF" fill-opacity="0.95" />
+                    <circle cx="213.5" cy="20.5" r="3.5" fill="#FFFFFF" fill-opacity="0.84" />
+                    <circle cx="234.5" cy="20.5" r="3.5" fill="#FFFFFF" fill-opacity="0.62" />
+
+                    <circle cx="3.5" cy="37.5" r="3.5" fill="#FFFFFF" fill-opacity="0.14" />
+                    <circle cx="24.5" cy="37.5" r="3.5" fill="#FFFFFF" fill-opacity="0.4" />
+                    <circle cx="45.5" cy="37.5" r="3.5" fill="#FFFFFF" fill-opacity="0.64" />
+                    <circle cx="66.5" cy="37.5" r="3.5" fill="#FFFFFF" fill-opacity="0.5" />
+                    <circle cx="87.5" cy="37.5" r="3.5" fill="#FFFFFF" fill-opacity="0.78" />
+                    <circle cx="108.5" cy="37.5" r="3.5" fill="#FFFFFF" fill-opacity="0.52" />
+                    <circle cx="129.5" cy="37.5" r="3.5" fill="#FFFFFF" fill-opacity="0.9" />
+                    <circle cx="150.5" cy="37.5" r="3.5" fill="#FFFFFF" fill-opacity="0.7" />
+                    <circle cx="171.5" cy="37.5" r="3.5" fill="#FFFFFF" fill-opacity="0.95" />
+                    <circle cx="192.5" cy="37.5" r="3.5" fill="#FFFFFF" fill-opacity="0.78" />
+                    <circle cx="213.5" cy="37.5" r="3.5" fill="#FFFFFF" fill-opacity="0.9" />
+                    <circle cx="234.5" cy="37.5" r="3.5" fill="#FFFFFF" fill-opacity="0.48" />
+
+                    <circle cx="3.5" cy="54.5" r="3.5" fill="#FFFFFF" fill-opacity="0.22" />
+                    <circle cx="24.5" cy="54.5" r="3.5" fill="#FFFFFF" fill-opacity="0.56" />
+                    <circle cx="45.5" cy="54.5" r="3.5" fill="#FFFFFF" fill-opacity="0.74" />
+                    <circle cx="66.5" cy="54.5" r="3.5" fill="#FFFFFF" fill-opacity="0.44" />
+                    <circle cx="87.5" cy="54.5" r="3.5" fill="#FFFFFF" fill-opacity="0.88" />
+                    <circle cx="108.5" cy="54.5" r="3.5" fill="#FFFFFF" fill-opacity="0.64" />
+                    <circle cx="129.5" cy="54.5" r="3.5" fill="#FFFFFF" fill-opacity="0.96" />
+                    <circle cx="150.5" cy="54.5" r="3.5" fill="#FFFFFF" fill-opacity="0.8" />
+                    <circle cx="171.5" cy="54.5" r="3.5" fill="#FFFFFF" fill-opacity="0.68" />
+                    <circle cx="192.5" cy="54.5" r="3.5" fill="#FFFFFF" fill-opacity="0.9" />
+                    <circle cx="213.5" cy="54.5" r="3.5" fill="#FFFFFF" fill-opacity="0.62" />
+                    <circle cx="234.5" cy="54.5" r="3.5" fill="#FFFFFF" fill-opacity="0.34" />
+
+                    <circle cx="3.5" cy="71.5" r="3.5" fill="#FFFFFF" fill-opacity="0.3" />
+                    <circle cx="24.5" cy="71.5" r="3.5" fill="#FFFFFF" fill-opacity="0.68" />
+                    <circle cx="45.5" cy="71.5" r="3.5" fill="#FFFFFF" fill-opacity="0.86" />
+                    <circle cx="66.5" cy="71.5" r="3.5" fill="#FFFFFF" fill-opacity="0.62" />
+                    <circle cx="87.5" cy="71.5" r="3.5" fill="#FFFFFF" fill-opacity="0.94" />
+                    <circle cx="108.5" cy="71.5" r="3.5" fill="#FFFFFF" fill-opacity="0.72" />
+                    <circle cx="129.5" cy="71.5" r="3.5" fill="#FFFFFF" fill-opacity="0.54" />
+                    <circle cx="150.5" cy="71.5" r="3.5" fill="#FFFFFF" fill-opacity="0.88" />
+                    <circle cx="171.5" cy="71.5" r="3.5" fill="#FFFFFF" fill-opacity="0.48" />
+                    <circle cx="192.5" cy="71.5" r="3.5" fill="#FFFFFF" fill-opacity="0.62" />
+                    <circle cx="213.5" cy="71.5" r="3.5" fill="#FFFFFF" fill-opacity="0.38" />
+                    <circle cx="234.5" cy="71.5" r="3.5" fill="#FFFFFF" fill-opacity="0.22" />
+
+                    <circle cx="3.5" cy="88.5" r="3.5" fill="#FFFFFF" fill-opacity="0.46" />
+                    <circle cx="24.5" cy="88.5" r="3.5" fill="#FFFFFF" fill-opacity="0.84" />
+                    <circle cx="45.5" cy="88.5" r="3.5" fill="#FFFFFF" fill-opacity="0.96" />
+                    <circle cx="66.5" cy="88.5" r="3.5" fill="#FFFFFF" fill-opacity="0.74" />
+                    <circle cx="87.5" cy="88.5" r="3.5" fill="#FFFFFF" fill-opacity="0.6" />
+                    <circle cx="108.5" cy="88.5" r="3.5" fill="#FFFFFF" fill-opacity="0.82" />
+                    <circle cx="129.5" cy="88.5" r="3.5" fill="#FFFFFF" fill-opacity="0.4" />
+                    <circle cx="150.5" cy="88.5" r="3.5" fill="#FFFFFF" fill-opacity="0.56" />
+                    <circle cx="171.5" cy="88.5" r="3.5" fill="#FFFFFF" fill-opacity="0.3" />
+                    <circle cx="192.5" cy="88.5" r="3.5" fill="#FFFFFF" fill-opacity="0.42" />
+                    <circle cx="213.5" cy="88.5" r="3.5" fill="#FFFFFF" fill-opacity="0.24" />
+                    <circle cx="234.5" cy="88.5" r="3.5" fill="#FFFFFF" fill-opacity="0.16" />
+
+                    <circle cx="3.5" cy="105.5" r="3.5" fill="#FFFFFF" fill-opacity="0.7" />
+                    <circle cx="24.5" cy="105.5" r="3.5" fill="#FFFFFF" fill-opacity="0.92" />
+                    <circle cx="45.5" cy="105.5" r="3.5" fill="#FFFFFF" fill-opacity="0.78" />
+                    <circle cx="66.5" cy="105.5" r="3.5" fill="#FFFFFF" fill-opacity="0.88" />
+                    <circle cx="87.5" cy="105.5" r="3.5" fill="#FFFFFF" fill-opacity="0.46" />
+                    <circle cx="108.5" cy="105.5" r="3.5" fill="#FFFFFF" fill-opacity="0.62" />
+                    <circle cx="129.5" cy="105.5" r="3.5" fill="#FFFFFF" fill-opacity="0.28" />
+                    <circle cx="150.5" cy="105.5" r="3.5" fill="#FFFFFF" fill-opacity="0.34" />
+                    <circle cx="171.5" cy="105.5" r="3.5" fill="#FFFFFF" fill-opacity="0.18" />
+                    <circle cx="192.5" cy="105.5" r="3.5" fill="#FFFFFF" fill-opacity="0.26" />
+                    <circle cx="213.5" cy="105.5" r="3.5" fill="#FFFFFF" fill-opacity="0.14" />
+                    <circle cx="234.5" cy="105.5" r="3.5" fill="#FFFFFF" fill-opacity="0.1" />
+                  </svg>
+                </article>
+
+                <article class="card card--sales">
+                  <h3 class="card__title">Sales</h3>
+                  <div class="stat" style="--x: 20">
+                    <span class="stat__label">Active Pipeline</span>
+                    <span class="stat__value stat__value--sm">$4.8M</span>
+                  </div>
+                  <div class="stat" style="--x: 120">
+                    <span class="stat__label">Win Rate Prediction</span>
+                    <span class="stat__value stat__value--sm">85%</span>
+                  </div>
+
+                  <svg
+                    class="chart-bars"
+                    viewBox="0 0 246 120"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <line x1="0" y1="0.5" x2="246" y2="0.5" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1" />
+                    <line x1="60" y1="0.5" x2="117" y2="0.5" stroke="#FFFFFF" stroke-width="1" />
+                    <line x1="123" y1="0.5" x2="233" y2="0.5" stroke="#FFFFFF" stroke-width="1" />
+
+                    <rect x="0" y="78" width="35" height="42" fill="#D9D9D9" fill-opacity="0.1" />
+                    <rect x="0" y="78" width="35" height="2" fill="#FFFFFF" />
+
+                    <rect x="42" y="61" width="35" height="59" fill="#D9D9D9" fill-opacity="0.1" />
+                    <rect x="42" y="61" width="35" height="2" fill="#FFFFFF" />
+
+                    <rect x="84" y="44" width="35" height="76" fill="#D9D9D9" fill-opacity="0.1" />
+                    <rect x="84" y="44" width="35" height="2" fill="#FFFFFF" />
+
+                    <rect x="126" y="54" width="35" height="66" fill="#D9D9D9" fill-opacity="0.1" />
+                    <rect x="126" y="54" width="35" height="2" fill="#FFFFFF" />
+
+                    <rect x="168" y="23" width="35" height="97" fill="#D9D9D9" fill-opacity="0.1" />
+                    <rect x="168" y="23" width="35" height="2" fill="#FFFFFF" />
+
+                    <rect x="210" y="34" width="35" height="86" fill="#D9D9D9" fill-opacity="0.1" />
+                    <rect x="210" y="34" width="35" height="2" fill="#FFFFFF" />
+                  </svg>
+                </article>
+
+                <article class="card card--log">
+                  <h3 class="card__title">Log</h3>
+                  <ul class="log-list">
+                    <li class="log-row">
+                      <span class="log-tag">[SYS]</span>
+                      <span class="log-text">Initiating deep-scan protocol</span>
+                      <span class="log-done">DONE</span>
+                    </li>
+                    <li class="log-row">
+                      <span class="log-tag">[AI]</span>
+                      <span class="log-text">Model 'Apogee-V4' loaded. Latency: 0.08ms</span>
+                    </li>
+                    <li class="log-row">
+                      <span class="log-tag">[NET]</span>
+                      <span class="log-text">Re-routing traffic to Global Node Alpha</span>
+                    </li>
+                  </ul>
+                </article>
+
+                <article class="card card--trajectory">
+                  <h3 class="card__title">Trajectory</h3>
+                  <div class="trajectory-stats">
+                    <div class="stat" style="--x: 0">
+                      <span class="stat__label">Escaping Velocity</span>
+                      <span class="stat__value">99.98%</span>
+                    </div>
+                    <div class="stat" style="--x: 141">
+                      <span class="stat__label">Target ARR</span>
+                      <span class="stat__value">$50,000,000</span>
+                    </div>
+                    <div class="stat" style="--x: 275">
+                      <span class="stat__label">Confidence Score:</span>
+                      <span class="stat__value">99.98%</span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  <script>
+(function () {
+  'use strict';
+
+  var SETTLE = 9;
+  var MAX_RATE = 0.4;
+  var EPSILON = 0.0004;
+
+  var CAM_FROM_X = -47.957;
+  var CAM_FROM_Y = -80.097;
+  var CAM_TO_X = -50.0;
+  var CAM_TO_Y = -36.716;
+  var CAM_UNTIL = 0.86;
+  var CAM_PUSH = 0.11;
+
+  function clamp01(v) {
+    if (v <= 0) return 0;
+    if (v >= 1) return 1;
+    return v;
+  }
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function linear(t) {
+    return t;
+  }
+
+  function easeOutCubic(t) {
+    var u = 1 - t;
+    return 1 - u * u * u;
+  }
+
+  function easeOutQuart(t) {
+    var u = 1 - t;
+    return 1 - u * u * u * u;
+  }
+
+  function easeInOutCubic(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function track(p, from, to, ease) {
+    return ease(clamp01((p - from) / (to - from)));
+  }
+
+  function computeTimelineState(p, reducedMotion) {
+    var clamped = clamp01(p);
+    var q = clamp01(clamped / CAM_UNTIL);
+
+    var camX = lerp(CAM_FROM_X, CAM_TO_X, q);
+    var camY = lerp(CAM_FROM_Y, CAM_TO_Y, q);
+    var camZ = reducedMotion ? 1 : 1 + CAM_PUSH * Math.sin(Math.PI * q);
+
+    var exit = track(clamped, 0.297, 0.508, linear);
+    var heroOut = Math.pow(exit, 1.75);
+    var heroBlur = exit > 0 ? 18 * Math.pow(exit, 0.9) : 0;
+    var heroOpacity = Math.pow(1 - clamp01((exit - 0.38) / 0.62), 1.25);
+    var heroVisible = exit >= 1 ? 'hidden' : 'visible';
+
+    var glowOpacity = 1 - track(clamped, 0.55, 0.95, easeInOutCubic);
+    var platOpacity = track(clamped, 0.557, 0.623, easeOutCubic);
+    var platTextProgress = track(clamped, 0.563, 0.967, easeOutQuart);
+    var platShotProgress = track(clamped, 0.557, 0.984, easeOutCubic);
+    var platVisible = clamped > 0.54 ? 'visible' : 'hidden';
+
+    return {
+      p: clamped,
+      q: q,
+      camX: camX,
+      camY: camY,
+      camZ: camZ,
+      exit: exit,
+      heroOut: heroOut,
+      heroBlur: heroBlur,
+      heroOpacity: heroOpacity,
+      heroVisible: heroVisible,
+      badgeBackdropNone: exit > 0,
+      glowOpacity: glowOpacity,
+      platOpacity: platOpacity,
+      platTextProgress: platTextProgress,
+      platShotProgress: platShotProgress,
+      platVisible: platVisible,
+      isMoving: clamped > 0.001 && clamped < 0.999,
+    };
+  }
+
+  function stepScrollProgress(current, target, elapsedSeconds, reducedMotion) {
+    if (reducedMotion) {
+      return target;
+    }
+    var dt = Math.min(0.05, Math.max(0, elapsedSeconds));
+    var step = (target - current) * (1 - Math.exp(-SETTLE * dt));
+    var maxStep = MAX_RATE * dt;
+    if (step > maxStep) step = maxStep;
+    if (step < -maxStep) step = -maxStep;
+    var next = current + step;
+    if (Math.abs(target - next) < EPSILON) {
+      return target;
+    }
+    return next;
+  }
+
+  var api = {
+    SETTLE: SETTLE,
+    MAX_RATE: MAX_RATE,
+    EPSILON: EPSILON,
+    clamp01: clamp01,
+    lerp: lerp,
+    linear: linear,
+    easeOutCubic: easeOutCubic,
+    easeOutQuart: easeOutQuart,
+    easeInOutCubic: easeInOutCubic,
+    track: track,
+    computeTimelineState: computeTimelineState,
+    stepScrollProgress: stepScrollProgress,
+  };
+
+  if (typeof module === 'object' && module && module.exports) {
+    module.exports = api;
+  }
+
+  if (typeof window === 'undefined' || typeof document === 'undefined') {
+    return;
+  }
+
+  var root = document.documentElement;
+  root.classList.add('js');
+
+  var scene = document.getElementById('scene');
+  if (!scene) {
+    return;
+  }
+
+  var motionQuery = window.matchMedia
+    ? window.matchMedia('(prefers-reduced-motion: reduce)')
+    : null;
+
+  function isReducedMotion() {
+    return Boolean(motionQuery && motionQuery.matches);
+  }
+
+  function readScrollProgress() {
+    var travel = scene.offsetHeight - window.innerHeight;
+    if (travel <= 0) return 0;
+    return clamp01((window.scrollY - scene.offsetTop) / travel);
+  }
+
+  var introOpen = false;
+  function openIntro() {
+    if (introOpen) return;
+    introOpen = true;
+    root.classList.add('is-open');
+  }
+
+  function applyState(state) {
+    root.style.setProperty('--cam-x', state.camX.toFixed(4) + '%');
+    root.style.setProperty('--cam-y', state.camY.toFixed(4) + '%');
+    root.style.setProperty('--cam-z', state.camZ.toFixed(6));
+
+    root.style.setProperty('--hero-out', state.heroOut.toFixed(6));
+    root.style.setProperty('--hero-o', state.heroOpacity.toFixed(6));
+    root.style.setProperty(
+      '--hero-filter',
+      state.heroBlur > 0
+        ? 'blur(calc(' + state.heroBlur.toFixed(4) + ' * var(--u-hero)))'
+        : 'none'
+    );
+    root.style.setProperty('--hero-vis', state.heroVisible);
+
+    if (state.badgeBackdropNone) {
+      root.style.setProperty('--badge-backdrop', 'none');
+    } else {
+      root.style.removeProperty('--badge-backdrop');
+    }
+
+    root.style.setProperty('--glow-o', state.glowOpacity.toFixed(6));
+    root.style.setProperty('--plat-o', state.platOpacity.toFixed(6));
+    root.style.setProperty('--plat-text-p', state.platTextProgress.toFixed(6));
+    root.style.setProperty('--plat-shot-p', state.platShotProgress.toFixed(6));
+    root.style.setProperty('--plat-vis', state.platVisible);
+
+    root.classList.toggle('is-moving', state.isMoving);
+
+    if (state.p > 0.05) {
+      openIntro();
+    }
+  }
+
+  var current = readScrollProgress();
+  var target = current;
+  var rafId = 0;
+  var lastTime = 0;
+
+  function renderCurrent() {
+    applyState(computeTimelineState(current, isReducedMotion()));
+  }
+
+  function tick(now) {
+    var elapsed = lastTime ? (now - lastTime) / 1000 : 1 / 60;
+    lastTime = now;
+
+    current = stepScrollProgress(current, target, elapsed, isReducedMotion());
+    renderCurrent();
+
+    if (current !== target) {
+      rafId = window.requestAnimationFrame(tick);
+    } else {
+      rafId = 0;
+      lastTime = 0;
+    }
+  }
+
+  function syncTarget() {
+    target = readScrollProgress();
+    if (isReducedMotion()) {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+        lastTime = 0;
+      }
+      current = target;
+      renderCurrent();
+      return;
+    }
+    if (current !== target && !rafId) {
+      lastTime = 0;
+      rafId = window.requestAnimationFrame(tick);
+    }
+  }
+
+  // Initial synchronous render before first paint
+  renderCurrent();
+
+  window.addEventListener('scroll', syncTarget, { passive: true });
+  window.addEventListener('resize', syncTarget, { passive: true });
+
+  if (motionQuery && motionQuery.addEventListener) {
+    motionQuery.addEventListener('change', function () {
+      if (isReducedMotion()) {
+        root.classList.add('is-instant');
+      }
+      syncTarget();
+    });
+  }
+
+  // Intro animation lifecycle
+  var subtitle = document.querySelector('.hero__subtitle');
+  var introStarted = false;
+
+  function startIntro() {
+    if (introStarted) return;
+    introStarted = true;
+
+    if (isReducedMotion() || readScrollProgress() > 0.02) {
+      root.classList.add('is-instant');
+      openIntro();
+      return;
+    }
+
+    root.classList.add('is-ready');
+
+    if (subtitle) {
+      subtitle.addEventListener(
+        'animationend',
+        function () {
+          openIntro();
+        },
+        { once: true }
+      );
+    }
+    window.setTimeout(openIntro, 1800);
+  }
+
+  var fontReadyBackstop = window.setTimeout(startIntro, 1200);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      window.clearTimeout(fontReadyBackstop);
+      startIntro();
+    });
+  } else {
+    startIntro();
+  }
+
+  // Anchor navigation for Platform & Top links
+  document.querySelectorAll('a[href="#platform"]').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      var travel = Math.max(0, scene.offsetHeight - window.innerHeight);
+      var dest = scene.offsetTop + travel;
+      window.scrollTo({
+        top: dest,
+        behavior: isReducedMotion() ? 'auto' : 'smooth',
+      });
+    });
+  });
+
+  document.querySelectorAll('a[href="#top"]').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      window.scrollTo({
+        top: 0,
+        behavior: isReducedMotion() ? 'auto' : 'smooth',
+      });
+    });
+  });
+
+  // Product dashboard interactive tabs (Global / Cluster / Insights)
+  var dashTabs = document.querySelectorAll('.dash-tab');
+  dashTabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      dashTabs.forEach(function (item) {
+        var active = item === tab;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    });
+  });
+
+  // Mobile menu
+  var menuToggle = document.querySelector('.menu-toggle');
+  var mobileMenu = document.getElementById('mobile-menu');
+  var siteHeader = document.querySelector('.site-header');
+
+  if (menuToggle && mobileMenu) {
+    var firstMobileLink = mobileMenu.querySelector('a, button');
+
+    function closeMobileMenu(restoreFocus) {
+      if (mobileMenu.hidden) return;
+      mobileMenu.hidden = true;
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Menu');
+      if (restoreFocus) {
+        menuToggle.focus();
+      }
+    }
+
+    function openMobileMenu() {
+      mobileMenu.hidden = false;
+      menuToggle.setAttribute('aria-expanded', 'true');
+      menuToggle.setAttribute('aria-label', 'Close menu');
+      if (firstMobileLink) {
+        firstMobileLink.focus();
+      }
+    }
+
+    menuToggle.addEventListener('click', function () {
+      if (mobileMenu.hidden) {
+        openMobileMenu();
+      } else {
+        closeMobileMenu(false);
+      }
+    });
+
+    mobileMenu.addEventListener('click', function (event) {
+      var targetLink = event.target && event.target.closest
+        ? event.target.closest('a')
+        : null;
+      if (targetLink) {
+        closeMobileMenu(false);
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !mobileMenu.hidden) {
+        closeMobileMenu(true);
+      }
+    });
+
+    document.addEventListener('click', function (event) {
+      if (
+        !mobileMenu.hidden &&
+        siteHeader &&
+        !siteHeader.contains(event.target)
+      ) {
+        closeMobileMenu(false);
+      }
+    });
+
+    window.addEventListener(
+      'resize',
+      function () {
+        if (window.innerWidth > 900 && !mobileMenu.hidden) {
+          closeMobileMenu(false);
+        }
+      },
+      { passive: true }
+    );
+  }
+})();
+
+</script>
+</body>
+</html>
