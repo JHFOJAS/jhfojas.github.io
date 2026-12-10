@@ -1,0 +1,1606 @@
+{
+  "schemaVersion": 1,
+  "program": {
+    "id": "boa-city",
+    "title": {
+      "nl": "BOA City",
+      "en": "BOA City"
+    },
+    "tagline": {
+      "nl": "Stap in de schoenen van een handhaver. Elke keuze telt.",
+      "en": "Step into the shoes of an enforcement officer. Every choice counts."
+    },
+    "player": {
+      "name": {
+        "nl": "Jij (BOA)",
+        "en": "You (BOA)"
+      },
+      "look": {
+        "outfit": "boa",
+        "skin": "#e8b48f",
+        "pants": "#1b2a4a"
+      }
+    },
+    "playerPresets": [
+      {
+        "id": "sanne",
+        "name": "Sanne",
+        "look": {
+          "outfit": "boa",
+          "skin": "#f1c8a6",
+          "hair": "long",
+          "hairColor": "#c8963e",
+          "pants": "#1b2a4a"
+        }
+      },
+      {
+        "id": "daan",
+        "name": "Daan",
+        "look": {
+          "outfit": "boa",
+          "skin": "#e8b48f",
+          "hair": "short",
+          "hairColor": "#5a3b24",
+          "pants": "#1b2a4a"
+        }
+      },
+      {
+        "id": "amira",
+        "name": "Amira",
+        "look": {
+          "outfit": "boa",
+          "skin": "#a8714f",
+          "hair": "bun",
+          "hairColor": "#1e1410",
+          "pants": "#1b2a4a"
+        }
+      },
+      {
+        "id": "yusuf",
+        "name": "Yusuf",
+        "look": {
+          "outfit": "boa",
+          "skin": "#c68e62",
+          "hair": "short",
+          "hairColor": "#1e1410",
+          "pants": "#1b2a4a",
+          "beard": true
+        }
+      },
+      {
+        "id": "kim",
+        "name": "Kim",
+        "look": {
+          "outfit": "boa",
+          "skin": "#7a4a30",
+          "hair": "curly",
+          "hairColor": "#140d0a",
+          "pants": "#1b2a4a",
+          "glasses": true
+        }
+      },
+      {
+        "id": "mei",
+        "name": "Mei",
+        "look": {
+          "outfit": "boa",
+          "skin": "#f3d2b3",
+          "hair": "bun",
+          "hairColor": "#16110e",
+          "pants": "#1b2a4a",
+          "glasses": true
+        }
+      }
+    ],
+    "guide": {
+      "name": {
+        "nl": "Fenna",
+        "en": "Fenna"
+      },
+      "role": {
+        "nl": "Meldkamer",
+        "en": "Dispatch"
+      },
+      "look": {
+        "outfit": "boa",
+        "skin": "#e8b48f",
+        "hair": "bun",
+        "hairColor": "#8a5a2b",
+        "pants": "#1b2a4a",
+        "glasses": true
+      },
+      "lines": {}
+    }
+  },
+  "meters": [
+    {
+      "id": "trust",
+      "icon": "🤝",
+      "color": "#2fb36b",
+      "start": 50,
+      "label": {
+        "nl": "Vertrouwen",
+        "en": "Public trust"
+      }
+    },
+    {
+      "id": "safety",
+      "icon": "🛡️",
+      "color": "#3a7bd5",
+      "start": 50,
+      "label": {
+        "nl": "Veiligheid",
+        "en": "Safety"
+      }
+    },
+    {
+      "id": "pro",
+      "icon": "⚖️",
+      "color": "#f28c28",
+      "start": 50,
+      "label": {
+        "nl": "Professionaliteit",
+        "en": "Professionalism"
+      }
+    }
+  ],
+  "ranks": [
+    {
+      "xp": 0,
+      "label": {
+        "nl": "Aspirant-BOA",
+        "en": "Trainee BOA"
+      }
+    },
+    {
+      "xp": 120,
+      "label": {
+        "nl": "BOA",
+        "en": "BOA"
+      }
+    },
+    {
+      "xp": 260,
+      "label": {
+        "nl": "Senior BOA",
+        "en": "Senior BOA"
+      }
+    },
+    {
+      "xp": 420,
+      "label": {
+        "nl": "Teamleider",
+        "en": "Team leader"
+      }
+    }
+  ],
+  "badges": [
+    {
+      "id": "first-shift",
+      "icon": "🎖️",
+      "condition": {
+        "type": "count",
+        "value": 1
+      },
+      "label": {
+        "nl": "Eerste dienst",
+        "en": "First shift"
+      },
+      "desc": {
+        "nl": "Rond je eerste melding af.",
+        "en": "Complete your first call."
+      }
+    },
+    {
+      "id": "cautie",
+      "icon": "🗣️",
+      "condition": {
+        "type": "flag",
+        "value": "gave_cautie"
+      },
+      "label": {
+        "nl": "Cautie-kampioen",
+        "en": "Caution champion"
+      },
+      "desc": {
+        "nl": "Geef de cautie op het juiste moment.",
+        "en": "Give the legal caution at the right moment."
+      }
+    },
+    {
+      "id": "detective",
+      "icon": "🔎",
+      "condition": {
+        "type": "flag",
+        "value": "all_clues"
+      },
+      "label": {
+        "nl": "Speurneus",
+        "en": "Sharp eye"
+      },
+      "desc": {
+        "nl": "Vind alle aanwijzingen in een onderzoek.",
+        "en": "Find every clue in an investigation."
+      }
+    },
+    {
+      "id": "deescalate",
+      "icon": "🕊️",
+      "condition": {
+        "type": "perfect",
+        "value": "park-overlast"
+      },
+      "label": {
+        "nl": "De-escalatie-expert",
+        "en": "De-escalation expert"
+      },
+      "desc": {
+        "nl": "Los de parkmelding op zonder één foute keuze.",
+        "en": "Resolve the park call without a single wrong choice."
+      }
+    },
+    {
+      "id": "city-guard",
+      "icon": "🏙️",
+      "condition": {
+        "type": "count",
+        "value": 3
+      },
+      "label": {
+        "nl": "Stadswacht",
+        "en": "City guardian"
+      },
+      "desc": {
+        "nl": "Rond alle meldingen in BOA City af.",
+        "en": "Complete every call in BOA City."
+      }
+    }
+  ],
+  "cities": [
+    {
+      "id": "boa-city",
+      "name": {
+        "nl": "BOA City",
+        "en": "BOA City"
+      },
+      "water": [
+        {
+          "width": 34,
+          "points": [
+            [
+              1130,
+              -500
+            ],
+            [
+              1080,
+              -200
+            ],
+            [
+              1120,
+              60
+            ],
+            [
+              1060,
+              300
+            ],
+            [
+              1100,
+              520
+            ],
+            [
+              1030,
+              700
+            ],
+            [
+              800,
+              735
+            ],
+            [
+              560,
+              700
+            ],
+            [
+              300,
+              745
+            ],
+            [
+              60,
+              705
+            ],
+            [
+              -220,
+              745
+            ],
+            [
+              -600,
+              720
+            ]
+          ]
+        }
+      ],
+      "districts": [
+        {
+          "id": "parkwijk",
+          "kind": "park",
+          "x": 30,
+          "y": 30,
+          "w": 270,
+          "h": 140,
+          "color": "#a6d98f",
+          "name": {
+            "nl": "Stadspark",
+            "en": "City Park"
+          }
+        },
+        {
+          "id": "oudwest",
+          "kind": "residential",
+          "x": 330,
+          "y": 30,
+          "w": 340,
+          "h": 140,
+          "color": "#efe2c9",
+          "name": {
+            "nl": "Oud-West",
+            "en": "Old West"
+          }
+        },
+        {
+          "id": "station",
+          "kind": "urban",
+          "x": 695,
+          "y": 30,
+          "w": 275,
+          "h": 260,
+          "color": "#dfe5ec",
+          "name": {
+            "nl": "Stationsgebied",
+            "en": "Station Quarter"
+          }
+        },
+        {
+          "id": "noord",
+          "kind": "residential",
+          "x": 30,
+          "y": 195,
+          "w": 270,
+          "h": 225,
+          "color": "#f3e5cf",
+          "name": {
+            "nl": "Woonwijk Noord",
+            "en": "North Estate"
+          }
+        },
+        {
+          "id": "centrum",
+          "kind": "urban",
+          "x": 330,
+          "y": 195,
+          "w": 340,
+          "h": 225,
+          "color": "#f6ead6",
+          "name": {
+            "nl": "Centrum",
+            "en": "City Centre"
+          }
+        },
+        {
+          "id": "haven",
+          "kind": "industrial",
+          "x": 695,
+          "y": 320,
+          "w": 275,
+          "h": 240,
+          "color": "#d5dbe2",
+          "locked": true,
+          "name": {
+            "nl": "Havengebied",
+            "en": "Harbour"
+          }
+        },
+        {
+          "id": "zuid",
+          "kind": "residential",
+          "x": 30,
+          "y": 445,
+          "w": 640,
+          "h": 120,
+          "color": "#ead9bd",
+          "locked": true,
+          "name": {
+            "nl": "Zuid (binnenkort)",
+            "en": "South (coming soon)"
+          }
+        }
+      ],
+      "locations": [
+        {
+          "id": "markt",
+          "district": "centrum",
+          "x": 500,
+          "y": 300,
+          "icon": "🛒",
+          "scene": "market",
+          "name": {
+            "nl": "Weekmarkt",
+            "en": "Market square"
+          }
+        },
+        {
+          "id": "park",
+          "district": "parkwijk",
+          "x": 160,
+          "y": 110,
+          "icon": "🌳",
+          "scene": "park",
+          "name": {
+            "nl": "Stadspark",
+            "en": "City park"
+          }
+        },
+        {
+          "id": "containers",
+          "district": "noord",
+          "x": 160,
+          "y": 330,
+          "icon": "🗑️",
+          "scene": "residential",
+          "name": {
+            "nl": "Containerplein",
+            "en": "Waste point"
+          }
+        },
+        {
+          "id": "station",
+          "district": "station",
+          "x": 830,
+          "y": 170,
+          "icon": "🚲",
+          "scene": "station",
+          "name": {
+            "nl": "Fietsenstalling",
+            "en": "Bike parking"
+          }
+        }
+      ],
+      "decor": [
+        {
+          "type": "townhall",
+          "x": 345,
+          "y": 212
+        },
+        {
+          "type": "windmill",
+          "x": 255,
+          "y": 42
+        },
+        {
+          "type": "church",
+          "x": 600,
+          "y": 58
+        }
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "vendor",
+      "name": {
+        "nl": "Ricardo",
+        "en": "Ricardo"
+      },
+      "role": {
+        "nl": "Straatverkoper",
+        "en": "Street vendor"
+      },
+      "look": {
+        "skin": "#c68e62",
+        "hair": "short",
+        "hairColor": "#1e1410",
+        "shirt": "#e0a030",
+        "pants": "#4a5568",
+        "beard": true
+      }
+    },
+    {
+      "id": "marktmeester",
+      "name": {
+        "nl": "Els",
+        "en": "Els"
+      },
+      "role": {
+        "nl": "Marktmeester",
+        "en": "Market supervisor"
+      },
+      "look": {
+        "skin": "#f1c8a6",
+        "hair": "bun",
+        "hairColor": "#8a8a8a",
+        "shirt": "#2e7d32",
+        "accessory": "vest",
+        "accent": "#f28c28",
+        "glasses": true
+      }
+    },
+    {
+      "id": "youth",
+      "name": {
+        "nl": "Dylan",
+        "en": "Dylan"
+      },
+      "role": {
+        "nl": "Jongere in het park",
+        "en": "Young person in the park"
+      },
+      "look": {
+        "skin": "#e8b48f",
+        "hair": "cap",
+        "hairColor": "#c62828",
+        "shirt": "#37474f",
+        "accessory": "hoodie"
+      }
+    },
+    {
+      "id": "youth2",
+      "name": {
+        "nl": "Noor",
+        "en": "Noor"
+      },
+      "role": {
+        "nl": "Vriendin van Dylan",
+        "en": "Dylan's friend"
+      },
+      "look": {
+        "skin": "#8d5a3c",
+        "hair": "curly",
+        "hairColor": "#140d0a",
+        "shirt": "#8e24aa"
+      }
+    },
+    {
+      "id": "resident",
+      "name": {
+        "nl": "Mevr. Jansen",
+        "en": "Mrs. Jansen"
+      },
+      "role": {
+        "nl": "Buurtbewoner",
+        "en": "Local resident"
+      },
+      "look": {
+        "skin": "#f5d0b5",
+        "hair": "long",
+        "hairColor": "#d9d2c5",
+        "shirt": "#5c6bc0",
+        "glasses": true
+      }
+    },
+    {
+      "id": "dumper",
+      "name": {
+        "nl": "Martin de Boer",
+        "en": "Martin de Boer"
+      },
+      "role": {
+        "nl": "Bewoner Lindelaan 14",
+        "en": "Resident, Lindelaan 14"
+      },
+      "look": {
+        "skin": "#e8b48f",
+        "hair": "bald",
+        "hairColor": "#6b4f3a",
+        "shirt": "#78909c",
+        "pants": "#3e4a59"
+      }
+    },
+    {
+      "id": "colleague",
+      "name": {
+        "nl": "Sam",
+        "en": "Sam"
+      },
+      "role": {
+        "nl": "Collega-BOA",
+        "en": "Fellow BOA"
+      },
+      "look": {
+        "outfit": "boa",
+        "skin": "#a8714f",
+        "pants": "#1b2a4a"
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "markt-verkoop",
+      "status": "published",
+      "location": "markt",
+      "xp": 60,
+      "npc": "vendor",
+      "title": {
+        "nl": "Verkoop zonder vergunning",
+        "en": "Selling without a permit"
+      },
+      "dispatch": {
+        "nl": "Meldkamer: verkoper zonder kraam bij de ingang van de weekmarkt.",
+        "en": "Dispatch: vendor without a stall at the market entrance."
+      },
+      "objective": {
+        "nl": "Stel vast of er een overtreding is en handel professioneel af.",
+        "en": "Establish whether there is a violation and handle it professionally."
+      },
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "type": "narration",
+          "text": {
+            "nl": "Het is zaterdagochtend en druk op de weekmarkt. Bij de ingang staat een man met een klaptafel vol zonnebrillen.",
+            "en": "It is Saturday morning and the market is busy. At the entrance a man stands at a folding table full of sunglasses."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "investigate",
+          "min": 2,
+          "prompt": {
+            "nl": "Kijk eerst rustig rond. Verzamel minimaal 2 aanwijzingen.",
+            "en": "Look around calmly first. Collect at least 2 clues."
+          },
+          "items": [
+            {
+              "id": "table",
+              "icon": "🕶️",
+              "x": 66,
+              "y": 62,
+              "label": {
+                "nl": "Klaptafel",
+                "en": "Folding table"
+              },
+              "text": {
+                "nl": "Geen marktkraam, geen standplaatsnummer. Dertig identieke zonnebrillen zonder prijskaartjes.",
+                "en": "No market stall, no pitch number. Thirty identical sunglasses without price tags."
+              }
+            },
+            {
+              "id": "list",
+              "icon": "📋",
+              "x": 18,
+              "y": 55,
+              "speaker": "marktmeester",
+              "label": {
+                "nl": "Marktmeester Els",
+                "en": "Supervisor Els"
+              },
+              "text": {
+                "nl": "Els: 'Die man staat niet op mijn lijst. Hij heeft geen standplaats aangevraagd.'",
+                "en": "Els: 'That man is not on my list. He never applied for a pitch.'"
+              }
+            },
+            {
+              "id": "bag",
+              "icon": "🎒",
+              "x": 82,
+              "y": 78,
+              "label": {
+                "nl": "Grote tas",
+                "en": "Large bag"
+              },
+              "text": {
+                "nl": "Een volle tas onder de tafel. Je ziet nog meer dozen. Noteer het, maar doorzoek niets zonder grond.",
+                "en": "A full bag under the table with more boxes. Note it, but do not search anything without legal grounds."
+              }
+            }
+          ],
+          "allFlag": "all_clues",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "dialogue",
+          "speaker": "vendor",
+          "mood": "happy",
+          "text": {
+            "nl": "Goedemorgen! Zonnebril nodig? Tien euro, twee voor vijftien!",
+            "en": "Morning! Need sunglasses? Ten euros, two for fifteen!"
+          },
+          "next": "c1"
+        },
+        "c1": {
+          "type": "choice",
+          "prompt": {
+            "nl": "Hoe begin je het gesprek?",
+            "en": "How do you open the conversation?"
+          },
+          "options": [
+            {
+              "text": {
+                "nl": "Stel je voor, toon je legitimatie en vraag naar zijn vergunning.",
+                "en": "Introduce yourself, show your ID card and ask for his permit."
+              },
+              "quality": "good",
+              "effects": {
+                "trust": 8,
+                "pro": 8
+              },
+              "xp": 15,
+              "feedback": {
+                "nl": "Sterk. Je maakt duidelijk wie je bent en waarom je hem aanspreekt. Dat voorkomt escalatie.",
+                "en": "Strong. You make clear who you are and why you approach him. That prevents escalation."
+              },
+              "next": "n4"
+            },
+            {
+              "text": {
+                "nl": "\"Inpakken, nu meteen. Dit is illegaal.\"",
+                "en": "\"Pack it up, right now. This is illegal.\""
+              },
+              "quality": "bad",
+              "effects": {
+                "trust": -10,
+                "safety": -5
+              },
+              "xp": 0,
+              "feedback": {
+                "nl": "Je opent met een bevel zonder uitleg. De verkoper voelt zich aangevallen en omstanders kijken mee.",
+                "en": "You open with an order and no explanation. The vendor feels attacked and bystanders are watching."
+              },
+              "next": "r1"
+            },
+            {
+              "text": {
+                "nl": "Laat het zitten. Het zijn maar zonnebrillen.",
+                "en": "Let it go. It's only sunglasses."
+              },
+              "quality": "bad",
+              "effects": {
+                "pro": -10,
+                "trust": -4
+              },
+              "xp": 0,
+              "feedback": {
+                "nl": "Wegkijken ondermijnt de regels voor álle marktkooplieden die wél betalen voor hun standplaats.",
+                "en": "Looking away undermines the rules for all the traders who do pay for their pitch."
+              },
+              "next": "r2"
+            }
+          ]
+        },
+        "r1": {
+          "type": "dialogue",
+          "speaker": "vendor",
+          "mood": "angry",
+          "text": {
+            "nl": "Illegaal?! Wie denk jij wel dat je bent? Ik doe niemand kwaad!",
+            "en": "Illegal?! Who do you think you are? I'm not hurting anyone!"
+          },
+          "next": "rc1"
+        },
+        "rc1": {
+          "type": "choice",
+          "recovery": true,
+          "prompt": {
+            "nl": "Herstelkans: hoe breng je de rust terug?",
+            "en": "Recovery: how do you restore calm?"
+          },
+          "options": [
+            {
+              "text": {
+                "nl": "Toon begrip, stel je alsnog netjes voor en leg uit wat er speelt.",
+                "en": "Show understanding, properly introduce yourself and explain the issue."
+              },
+              "quality": "good",
+              "effects": {
+                "trust": 6,
+                "pro": 4
+              },
+              "xp": 10,
+              "feedback": {
+                "nl": "Goed hersteld. Fouten maken mag, zolang je ze snel corrigeert.",
+                "en": "Good recovery. Mistakes happen, as long as you correct them quickly."
+              },
+              "next": "n4"
+            },
+            {
+              "text": {
+                "nl": "Verhef je stem: \"Ik ben hier de baas!\"",
+                "en": "Raise your voice: \"I'm in charge here!\""
+              },
+              "quality": "bad",
+              "effects": {
+                "trust": -8,
+                "safety": -8
+              },
+              "xp": 0,
+              "feedback": {
+                "nl": "Machtsvertoon escaleert. Je moet nu een collega laten aansluiten.",
+                "en": "Showing off power escalates things. You now need a colleague to step in."
+              },
+              "next": "end_bad"
+            }
+          ]
+        },
+        "r2": {
+          "type": "dialogue",
+          "speaker": "marktmeester",
+          "mood": "worried",
+          "text": {
+            "nl": "Hé, BOA! Loop je nou weg? De vaste kooplieden klagen al de hele ochtend over hem.",
+            "en": "Hey, BOA! Are you walking away? The regular traders have been complaining about him all morning."
+          },
+          "next": "n4b"
+        },
+        "n4b": {
+          "type": "narration",
+          "text": {
+            "nl": "Je draait je om en loopt alsnog naar de verkoper toe. Je stelt je voor en vraagt naar zijn vergunning.",
+            "en": "You turn around and approach the vendor after all. You introduce yourself and ask for his permit."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "dialogue",
+          "speaker": "vendor",
+          "mood": "worried",
+          "text": {
+            "nl": "Vergunning? Ik dacht dat je dat niet nodig had voor een paar brillen...",
+            "en": "A permit? I didn't think you needed one for a few sunglasses..."
+          },
+          "next": "c2"
+        },
+        "c2": {
+          "type": "choice",
+          "prompt": {
+            "nl": "Wat is je volgende stap?",
+            "en": "What is your next step?"
+          },
+          "options": [
+            {
+              "text": {
+                "nl": "Leg uit dat de APV een vergunning verplicht stelt en vraag om zijn identiteitsbewijs.",
+                "en": "Explain that the local bylaw (APV) requires a permit and ask for his ID."
+              },
+              "quality": "good",
+              "effects": {
+                "pro": 8,
+                "trust": 4
+              },
+              "xp": 15,
+              "feedback": {
+                "nl": "Juist. Je benoemt de regel én vordert identificatie, waartoe je bij een overtreding bevoegd bent.",
+                "en": "Correct. You name the rule and request identification, which you are authorised to do when there is a violation."
+              },
+              "next": "n5"
+            },
+            {
+              "text": {
+                "nl": "Neem direct alle zonnebrillen in beslag.",
+                "en": "Confiscate all sunglasses immediately."
+              },
+              "quality": "bad",
+              "effects": {
+                "trust": -8,
+                "pro": -6
+              },
+              "xp": 0,
+              "feedback": {
+                "nl": "Inbeslagname is een zwaar middel. Eerst vaststellen, identificeren en proportioneel afwegen.",
+                "en": "Seizure is a heavy measure. First establish the facts, identify, and weigh proportionality."
+              },
+              "next": "n5"
+            },
+            {
+              "text": {
+                "nl": "Geef een mondelinge waarschuwing en laat hem vertrekken.",
+                "en": "Give a verbal warning and let him leave."
+              },
+              "quality": "neutral",
+              "effects": {
+                "trust": 4,
+                "pro": -2
+              },
+              "xp": 5,
+              "feedback": {
+                "nl": "Kan bij een eerste lichte overtreding, maar zonder identificatie kun je de waarschuwing niet registreren.",
+                "en": "Possible for a minor first offence, but without identification you cannot register the warning."
+              },
+              "next": "end_mixed"
+            }
+          ]
+        },
+        "n5": {
+          "type": "dialogue",
+          "speaker": "vendor",
+          "mood": "worried",
+          "text": {
+            "nl": "Hier is mijn ID-kaart. Krijg ik nu een boete?",
+            "en": "Here's my ID card. Am I getting a fine now?"
+          },
+          "next": "c3"
+        },
+        "c3": {
+          "type": "choice",
+          "prompt": {
+            "nl": "Je wilt hem vragen hoe lang hij hier al verkoopt. Wat doe je eerst?",
+            "en": "You want to ask how long he has been selling here. What do you do first?"
+          },
+          "options": [
+            {
+              "text": {
+                "nl": "Geef de cautie: \"U bent niet verplicht om antwoord te geven.\"",
+                "en": "Give the caution: \"You are not obliged to answer.\""
+              },
+              "quality": "good",
+              "effects": {
+                "pro": 10
+              },
+              "xp": 20,
+              "setFlags": [
+                "gave_cautie"
+              ],
+              "feedback": {
+                "nl": "Perfect. Hij is verdachte, dus vóór het verhoor moet je de cautie geven. Anders is zijn verklaring onbruikbaar.",
+                "en": "Perfect. He is a suspect, so you must give the caution before questioning. Otherwise his statement is unusable."
+              },
+              "next": "end_good"
+            },
+            {
+              "text": {
+                "nl": "Vraag het meteen, dat is efficiënter.",
+                "en": "Just ask straight away, it's more efficient."
+              },
+              "quality": "bad",
+              "effects": {
+                "pro": -10
+              },
+              "xp": 0,
+              "feedback": {
+                "nl": "Zonder cautie mag zijn verklaring niet gebruikt worden in je proces-verbaal.",
+                "en": "Without the caution his statement cannot be used in your official report."
+              },
+              "next": "end_mixed"
+            }
+          ]
+        },
+        "end_good": {
+          "type": "end",
+          "outcome": "good",
+          "title": {
+            "nl": "Professioneel afgehandeld",
+            "en": "Handled professionally"
+          },
+          "text": {
+            "nl": "Je maakt een proces-verbaal op voor straathandel zonder vergunning. Ricardo pakt zijn spullen in en Els bedankt je.",
+            "en": "You write an official report for street trading without a permit. Ricardo packs up and Els thanks you."
+          }
+        },
+        "end_mixed": {
+          "type": "end",
+          "outcome": "mixed",
+          "title": {
+            "nl": "Opgelost, maar niet waterdicht",
+            "en": "Resolved, but not watertight"
+          },
+          "text": {
+            "nl": "De verkoper vertrekt, maar je dossier is niet sterk genoeg als hij volgende week terugkomt.",
+            "en": "The vendor leaves, but your case file isn't strong enough if he comes back next week."
+          }
+        },
+        "end_bad": {
+          "type": "end",
+          "outcome": "bad",
+          "title": {
+            "nl": "Uit de hand gelopen",
+            "en": "Out of control"
+          },
+          "text": {
+            "nl": "Collega Sam moet de situatie overnemen. Bespreek in de nabespreking wat je anders had kunnen doen.",
+            "en": "Your colleague Sam has to take over. Discuss in the debrief what you could have done differently."
+          }
+        }
+      }
+    },
+    {
+      "id": "park-overlast",
+      "status": "published",
+      "location": "park",
+      "xp": 70,
+      "npc": "youth",
+      "title": {
+        "nl": "Alcohol in het park",
+        "en": "Alcohol in the park"
+      },
+      "dispatch": {
+        "nl": "Meldkamer: groep jongeren drinkt alcohol in het alcoholvrije deel van het stadspark.",
+        "en": "Dispatch: a group of young people drinking in the alcohol-free zone of the park."
+      },
+      "objective": {
+        "nl": "Beëindig de overtreding zonder dat de situatie escaleert.",
+        "en": "End the violation without the situation escalating."
+      },
+      "start": "p1",
+      "nodes": {
+        "p1": {
+          "type": "narration",
+          "text": {
+            "nl": "Je collega Sam en jij lopen het park in. Bij het bankje zitten vijf jongeren met blikjes bier. De muziek staat hard.",
+            "en": "You and your colleague Sam walk into the park. Five young people sit at the bench with cans of beer. The music is loud."
+          },
+          "next": "pc1"
+        },
+        "pc1": {
+          "type": "choice",
+          "prompt": {
+            "nl": "Hoe benader je de groep?",
+            "en": "How do you approach the group?"
+          },
+          "options": [
+            {
+              "text": {
+                "nl": "Samen met Sam, rustig en open. Sam houdt overzicht op afstand.",
+                "en": "Together with Sam, calm and open. Sam keeps an overview from a distance."
+              },
+              "quality": "good",
+              "effects": {
+                "safety": 10,
+                "trust": 4
+              },
+              "xp": 15,
+              "feedback": {
+                "nl": "Goed. Je werkt in tweetallen en verdeelt de rollen: één aanspreker, één afdekker.",
+                "en": "Good. You work in pairs and split roles: one speaks, one covers."
+              },
+              "next": "p2"
+            },
+            {
+              "text": {
+                "nl": "Alleen erop af. Sam wacht wel bij de ingang.",
+                "en": "Go alone. Sam can wait at the entrance."
+              },
+              "quality": "bad",
+              "effects": {
+                "safety": -12
+              },
+              "xp": 0,
+              "feedback": {
+                "nl": "Een groep alleen benaderen is een veiligheidsrisico. Blijf bij je collega.",
+                "en": "Approaching a group alone is a safety risk. Stay with your colleague."
+              },
+              "next": "p2"
+            }
+          ]
+        },
+        "p2": {
+          "type": "dialogue",
+          "speaker": "youth",
+          "mood": "angry",
+          "text": {
+            "nl": "Daar heb je ze weer. Wat moeten jullie nou? We doen niks!",
+            "en": "Here they come again. What do you want? We're not doing anything!"
+          },
+          "next": "pc2"
+        },
+        "pc2": {
+          "type": "choice",
+          "prompt": {
+            "nl": "Dylan reageert vijandig. Jij zegt:",
+            "en": "Dylan reacts with hostility. You say:"
+          },
+          "options": [
+            {
+              "text": {
+                "nl": "\"Rustig maar, we komen gewoon even praten. Wisten jullie dat hier een alcoholverbod geldt?\"",
+                "en": "\"Easy, we just want to talk. Did you know there's an alcohol ban here?\""
+              },
+              "quality": "good",
+              "effects": {
+                "trust": 10,
+                "safety": 4
+              },
+              "xp": 15,
+              "feedback": {
+                "nl": "Je gaat niet mee in de vijandigheid en geeft informatie. Dat haalt de spanning eraf.",
+                "en": "You don't mirror the hostility and you give information. That takes the tension out."
+              },
+              "next": "p3"
+            },
+            {
+              "text": {
+                "nl": "\"Niks? Jullie zitten hier gewoon te zuipen.\"",
+                "en": "\"Nothing? You're just sitting here getting drunk.\""
+              },
+              "quality": "bad",
+              "effects": {
+                "trust": -10,
+                "safety": -6
+              },
+              "xp": 0,
+              "feedback": {
+                "nl": "Een beschuldigende toon zet de groep tegen je op.",
+                "en": "An accusing tone turns the group against you."
+              },
+              "next": "p2r"
+            }
+          ]
+        },
+        "p2r": {
+          "type": "dialogue",
+          "speaker": "youth2",
+          "mood": "angry",
+          "text": {
+            "nl": "Zuipen? Doe normaal. Waarom pakken jullie altijd ons?",
+            "en": "Getting drunk? Get real. Why do you always pick on us?"
+          },
+          "next": "pc2r"
+        },
+        "pc2r": {
+          "type": "choice",
+          "recovery": true,
+          "prompt": {
+            "nl": "Herstelkans: de groep wordt onrustig.",
+            "en": "Recovery: the group is getting restless."
+          },
+          "options": [
+            {
+              "text": {
+                "nl": "Neem gas terug: \"Je hebt gelijk, dat kwam verkeerd over. Laat me uitleggen waarom we hier zijn.\"",
+                "en": "Step back: \"You're right, that came out wrong. Let me explain why we're here.\""
+              },
+              "quality": "good",
+              "effects": {
+                "trust": 8,
+                "safety": 4
+              },
+              "xp": 10,
+              "feedback": {
+                "nl": "Sterk herstel. Erkennen dat je toon niet goed was, maakt je juist geloofwaardiger.",
+                "en": "Strong recovery. Admitting your tone was off makes you more credible."
+              },
+              "next": "p3"
+            },
+            {
+              "text": {
+                "nl": "\"Identiteitsbewijs, allemaal. Nu.\"",
+                "en": "\"ID, all of you. Now.\""
+              },
+              "quality": "bad",
+              "effects": {
+                "safety": -10,
+                "trust": -6
+              },
+              "xp": 0,
+              "feedback": {
+                "nl": "Je escaleert verder. Sam roept via de portofoon om ondersteuning.",
+                "en": "You escalate further. Sam radios for backup."
+              },
+              "next": "p_end_bad"
+            }
+          ]
+        },
+        "p3": {
+          "type": "dialogue",
+          "speaker": "youth2",
+          "mood": "neutral",
+          "text": {
+            "nl": "Oké, dat wisten we echt niet. Er hangt alleen één bordje, bij de ingang.",
+            "en": "Okay, we honestly didn't know. There's only one sign, at the entrance."
+          },
+          "next": "pc3"
+        },
+        "pc3": {
+          "type": "choice",
+          "prompt": {
+            "nl": "De groep werkt mee. Hoe rond je af?",
+            "en": "The group cooperates. How do you wrap up?"
+          },
+          "options": [
+            {
+              "text": {
+                "nl": "Laat ze de blikjes leeggieten, registreer een waarschuwing en wijs op de plek waar het wél mag.",
+                "en": "Have them pour out the cans, register a warning and point out where drinking is allowed."
+              },
+              "quality": "good",
+              "effects": {
+                "trust": 8,
+                "pro": 8
+              },
+              "xp": 20,
+              "feedback": {
+                "nl": "Proportioneel en duidelijk. De overtreding stopt en de relatie met de groep blijft goed.",
+                "en": "Proportionate and clear. The violation stops and the relationship with the group stays good."
+              },
+              "next": "p_end_good"
+            },
+            {
+              "text": {
+                "nl": "Schrijf iedereen een boete, regels zijn regels.",
+                "en": "Fine everyone, rules are rules."
+              },
+              "quality": "neutral",
+              "effects": {
+                "pro": 2,
+                "trust": -8
+              },
+              "xp": 5,
+              "feedback": {
+                "nl": "Juridisch mag het, maar bij een eerste overtreding en goede medewerking is een waarschuwing vaak effectiever.",
+                "en": "Legally allowed, but with a first offence and good cooperation a warning is often more effective."
+              },
+              "next": "p_end_mixed"
+            }
+          ]
+        },
+        "p_end_good": {
+          "type": "end",
+          "outcome": "good",
+          "title": {
+            "nl": "Rust in het park",
+            "en": "Peace in the park"
+          },
+          "text": {
+            "nl": "De jongeren ruimen hun spullen op. Dylan steekt zelfs zijn hand op als jullie weglopen.",
+            "en": "The group tidies up. Dylan even waves as you walk away."
+          }
+        },
+        "p_end_mixed": {
+          "type": "end",
+          "outcome": "mixed",
+          "title": {
+            "nl": "Opgelost, met gemor",
+            "en": "Resolved, with grumbling"
+          },
+          "text": {
+            "nl": "De overtreding is gestopt, maar de groep ziet handhaving nu als tegenstander.",
+            "en": "The violation has stopped, but the group now sees enforcement as the enemy."
+          }
+        },
+        "p_end_bad": {
+          "type": "end",
+          "outcome": "bad",
+          "title": {
+            "nl": "Escalatie",
+            "en": "Escalation"
+          },
+          "text": {
+            "nl": "Politie moet ondersteunen. Niemand raakt gewond, maar dit had anders gekund.",
+            "en": "Police have to assist. Nobody is hurt, but this could have gone differently."
+          }
+        }
+      }
+    },
+    {
+      "id": "afval-dumping",
+      "status": "published",
+      "location": "containers",
+      "xp": 80,
+      "npc": "resident",
+      "title": {
+        "nl": "Afval naast de container",
+        "en": "Waste next to the container"
+      },
+      "dispatch": {
+        "nl": "Melding van buurtbewoner: vuilniszakken gedumpt naast de containers.",
+        "en": "Resident report: rubbish bags dumped next to the containers."
+      },
+      "objective": {
+        "nl": "Onderzoek wie het afval heeft gedumpt en handel rechtmatig af.",
+        "en": "Find out who dumped the waste and handle it lawfully."
+      },
+      "start": "a1",
+      "nodes": {
+        "a1": {
+          "type": "dialogue",
+          "speaker": "resident",
+          "mood": "worried",
+          "text": {
+            "nl": "Fijn dat u er bent! Elke week weer. Het stinkt en er komen ratten op af.",
+            "en": "Glad you're here! Every single week. It stinks and it attracts rats."
+          },
+          "next": "a2"
+        },
+        "a2": {
+          "type": "investigate",
+          "min": 2,
+          "prompt": {
+            "nl": "Onderzoek de plek. Zoek bewijs dat naar een dader kan leiden.",
+            "en": "Investigate the scene. Look for evidence that can lead to an offender."
+          },
+          "items": [
+            {
+              "id": "bags",
+              "icon": "🛍️",
+              "x": 60,
+              "y": 72,
+              "label": {
+                "nl": "Vuilniszakken",
+                "en": "Rubbish bags"
+              },
+              "text": {
+                "nl": "Drie zakken huishoudelijk afval. De containers zijn níet vol, dus er was geen reden om ze ernaast te zetten.",
+                "en": "Three bags of household waste. The containers are not full, so there was no reason to leave them beside it."
+              }
+            },
+            {
+              "id": "envelope",
+              "icon": "✉️",
+              "x": 48,
+              "y": 84,
+              "label": {
+                "nl": "Envelop",
+                "en": "Envelope"
+              },
+              "text": {
+                "nl": "Tussen het afval: een envelop gericht aan M. de Boer, Lindelaan 14. Je fotografeert hem ter plaatse.",
+                "en": "In the waste: an envelope addressed to M. de Boer, Lindelaan 14. You photograph it on site."
+              }
+            },
+            {
+              "id": "witness",
+              "icon": "👁️",
+              "x": 20,
+              "y": 58,
+              "speaker": "resident",
+              "label": {
+                "nl": "Getuige",
+                "en": "Witness"
+              },
+              "text": {
+                "nl": "Mevr. Jansen: 'Ik zag gisteravond een kale man met een grijze trui de zakken neerzetten.'",
+                "en": "Mrs. Jansen: 'Last night I saw a bald man in a grey jumper drop the bags.'"
+              }
+            }
+          ],
+          "allFlag": "all_clues",
+          "next": "a3"
+        },
+        "a3": {
+          "type": "narration",
+          "text": {
+            "nl": "Je loopt naar de Lindelaan 14 en belt aan. Een kale man in een grijze trui doet open.",
+            "en": "You walk to Lindelaan 14 and ring the bell. A bald man in a grey jumper opens the door."
+          },
+          "npc": "dumper",
+          "next": "a4"
+        },
+        "a4": {
+          "type": "dialogue",
+          "speaker": "dumper",
+          "mood": "surprised",
+          "text": {
+            "nl": "Handhaving? Wat is er aan de hand?",
+            "en": "Enforcement? What's going on?"
+          },
+          "next": "ac1"
+        },
+        "ac1": {
+          "type": "choice",
+          "prompt": {
+            "nl": "Je verdenkt meneer De Boer. Wat zeg je?",
+            "en": "You suspect Mr. de Boer. What do you say?"
+          },
+          "options": [
+            {
+              "text": {
+                "nl": "Stel je voor, leg de verdenking uit en geef de cautie.",
+                "en": "Introduce yourself, explain the suspicion and give the caution."
+              },
+              "quality": "good",
+              "effects": {
+                "pro": 10,
+                "trust": 4
+              },
+              "xp": 20,
+              "setFlags": [
+                "gave_cautie"
+              ],
+              "feedback": {
+                "nl": "Correct. Hij is verdachte: eerst cautie, dan pas vragen stellen over het feit.",
+                "en": "Correct. He is a suspect: caution first, then ask questions about the offence."
+              },
+              "next": "a5"
+            },
+            {
+              "text": {
+                "nl": "\"Dit is toch uw envelop? Geef het maar toe.\"",
+                "en": "\"This is your envelope, right? Just admit it.\""
+              },
+              "quality": "bad",
+              "effects": {
+                "pro": -10,
+                "trust": -6
+              },
+              "xp": 0,
+              "feedback": {
+                "nl": "Suggestief vragen zonder cautie. Een eventuele bekentenis is juridisch niet bruikbaar.",
+                "en": "Leading questions without caution. Any confession is not legally usable."
+              },
+              "next": "a4r"
+            },
+            {
+              "text": {
+                "nl": "Vraag of je even binnen mag kijken naar zijn afvalbakken.",
+                "en": "Ask if you can come in and look at his bins."
+              },
+              "requires": [
+                "envelope"
+              ],
+              "quality": "bad",
+              "effects": {
+                "pro": -8,
+                "trust": -8
+              },
+              "xp": 0,
+              "feedback": {
+                "nl": "Een woning betreden mag een BOA niet zomaar. Dat is hier ook niet nodig: je hebt al bewijs.",
+                "en": "A BOA cannot simply enter a home. And it's not needed here: you already have evidence."
+              },
+              "next": "a4r"
+            }
+          ]
+        },
+        "a4r": {
+          "type": "dialogue",
+          "speaker": "dumper",
+          "mood": "angry",
+          "text": {
+            "nl": "Ho ho, wacht even. Moet je mij niet eerst iets vertellen over mijn rechten?",
+            "en": "Whoa, hold on. Shouldn't you tell me something about my rights first?"
+          },
+          "next": "ac1r"
+        },
+        "ac1r": {
+          "type": "choice",
+          "recovery": true,
+          "prompt": {
+            "nl": "Herstelkans: hij heeft een punt.",
+            "en": "Recovery: he has a point."
+          },
+          "options": [
+            {
+              "text": {
+                "nl": "\"U heeft gelijk. U bent niet verplicht om antwoord te geven op mijn vragen.\"",
+                "en": "\"You're right. You are not obliged to answer my questions.\""
+              },
+              "quality": "good",
+              "effects": {
+                "pro": 6
+              },
+              "xp": 10,
+              "setFlags": [
+                "gave_cautie"
+              ],
+              "feedback": {
+                "nl": "Goed hersteld. Wat hij vóór de cautie zei, laat je buiten je proces-verbaal.",
+                "en": "Good recovery. Anything he said before the caution stays out of your report."
+              },
+              "next": "a5"
+            }
+          ]
+        },
+        "a5": {
+          "type": "dialogue",
+          "speaker": "dumper",
+          "mood": "worried",
+          "text": {
+            "nl": "...Ja, oké. Mijn container zat vol en ik wilde het kwijt. Sorry.",
+            "en": "...Yes, okay. My bin was full and I wanted to get rid of it. Sorry."
+          },
+          "next": "ac2"
+        },
+        "ac2": {
+          "type": "choice",
+          "prompt": {
+            "nl": "Hoe handel je af?",
+            "en": "How do you settle it?"
+          },
+          "options": [
+            {
+              "text": {
+                "nl": "Noteer zijn verklaring, maak een bestuurlijke strafbeschikking op en vraag hem het afval op te ruimen.",
+                "en": "Record his statement, issue an administrative fine and ask him to clear the waste."
+              },
+              "quality": "good",
+              "effects": {
+                "pro": 8,
+                "trust": 6,
+                "safety": 4
+              },
+              "xp": 20,
+              "feedback": {
+                "nl": "Volledig en rechtmatig. De buurt ziet dat melden effect heeft.",
+                "en": "Complete and lawful. The neighbourhood sees that reporting makes a difference."
+              },
+              "next": "a_end_good"
+            },
+            {
+              "text": {
+                "nl": "Laat het bij een waarschuwing. Hij was eerlijk.",
+                "en": "Leave it at a warning. He was honest."
+              },
+              "quality": "neutral",
+              "effects": {
+                "trust": 2,
+                "pro": -2
+              },
+              "xp": 5,
+              "feedback": {
+                "nl": "Verdedigbaar, maar het afval ligt er nog en de buurt ervaart geen gevolg.",
+                "en": "Defensible, but the waste is still there and the neighbourhood sees no consequence."
+              },
+              "next": "a_end_mixed"
+            }
+          ]
+        },
+        "a_end_good": {
+          "type": "end",
+          "outcome": "good",
+          "title": {
+            "nl": "Zaak opgelost",
+            "en": "Case closed"
+          },
+          "text": {
+            "nl": "De zakken zijn weg en mevrouw Jansen laat een tevreden bericht achter bij de gemeente.",
+            "en": "The bags are gone and Mrs. Jansen sends a happy note to the municipality."
+          }
+        },
+        "a_end_mixed": {
+          "type": "end",
+          "outcome": "mixed",
+          "title": {
+            "nl": "Half werk",
+            "en": "Half done"
+          },
+          "text": {
+            "nl": "Meneer De Boer belooft beterschap, maar de zakken staan er de volgende ochtend nog.",
+            "en": "Mr. de Boer promises to do better, but the bags are still there the next morning."
+          }
+        }
+      }
+    },
+    {
+      "id": "station-fietsen",
+      "status": "draft",
+      "location": "station",
+      "xp": 60,
+      "npc": "colleague",
+      "requires": {
+        "xp": 120
+      },
+      "title": {
+        "nl": "Fietsen buiten de vakken",
+        "en": "Bikes outside the bays"
+      },
+      "dispatch": {
+        "nl": "Concept-scenario: werk het uit in de CMS.",
+        "en": "Draft scenario: build it out in the CMS."
+      },
+      "objective": {
+        "nl": "Concept.",
+        "en": "Draft."
+      },
+      "start": "f1",
+      "nodes": {
+        "f1": {
+          "type": "dialogue",
+          "speaker": "colleague",
+          "mood": "happy",
+          "text": {
+            "nl": "Dit scenario is nog een concept. Open de CMS om het verder te bouwen!",
+            "en": "This scenario is still a draft. Open the CMS to build it further!"
+          },
+          "next": "f_end"
+        },
+        "f_end": {
+          "type": "end",
+          "outcome": "good",
+          "title": {
+            "nl": "Wordt vervolgd",
+            "en": "To be continued"
+          },
+          "text": {
+            "nl": "Voeg knooppunten toe in de CMS.",
+            "en": "Add nodes in the CMS."
+          }
+        }
+      }
+    }
+  ]
+}
