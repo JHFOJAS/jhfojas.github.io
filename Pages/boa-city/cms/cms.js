@@ -60,7 +60,9 @@
   }
 
   // ---------- persistence ----------
+  let refreshChecks = null; // set by the open scenario editor: re-runs its check list while you type
   function dirty(rerender) {
+    if (!rerender && refreshChecks) refreshChecks();
     $('status').textContent = L('● Wijzigingen opslaan…');
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => {
@@ -271,6 +273,7 @@
     const main = $('main');
     const y = window.scrollY;
     main.innerHTML = '';
+    refreshChecks = null;
     ({ program: vProgram, map: vMap, characters: vCharacters, scenarios: vScenarios, badges: vBadges, media: vMedia, json: vJson })[view](main);
     window.scrollTo(0, y);
   }
@@ -460,8 +463,14 @@
       nextsOf(n).forEach(nx => { if (!s.nodes[nx]) issues.push(['err', L('"{id}" verwijst naar onbekend knooppunt "{nx}".', { id, nx: nx || L('(leeg)') })]); });
       if (!reach.has(id)) issues.push(['warn', L('"{id}" is onbereikbaar vanaf de start.', { id })]);
       if (n.type === 'choice' && (!n.options || !n.options.length)) issues.push(['err', L('Keuze "{id}" heeft geen opties.', { id })]);
-      const texts = [n.text, n.prompt, n.title].concat((n.options || []).map(o => o.text));
-      texts.forEach(tx => { if (tx && typeof tx === 'object' && (!tx.nl || !tx.en)) issues.push(['warn', L('"{id}" mist een vertaling (NL/EN).', { id })]); });
+      const texts = [[n.text, L('tekst')], [n.prompt, L('vraag')], [n.title, L('titel')]]
+        .concat((n.options || []).map((o, i) => [o.text, L('optie {l}', { l: 'ABCD'[i] || i + 1 })]));
+      texts.forEach(([tx, what]) => {
+        if (!tx || typeof tx !== 'object') return;
+        const nl = (tx.nl || '').trim(), en = (tx.en || '').trim();
+        if (!nl && !en) issues.push(['warn', L('"{id}": {what} is nog leeg.', { id, what })]);
+        else if (!nl || !en) issues.push(['warn', L('"{id}": {what} mist de {lang} vertaling.', { id, what, lang: !en ? L('Engelse') : L('Nederlandse') })]);
+      });
     });
     if (!ids.some(id => s.nodes[id].type === 'end')) issues.push(['err', L('Scenario heeft geen einde.')]);
     return issues.filter((x, i, a) => a.findIndex(y => y[1] === x[1]) === i);
@@ -533,10 +542,15 @@
     root.append(meta);
 
     // validation
-    const issues = validate(s);
     root.append(h('h2', {}, 'Controle'));
-    root.append(h('ul', { class: 'issues' }, issues.length ? issues.map(([lvl, m]) => h('li', { class: lvl === 'warn' ? 'warn' : '' }, (lvl === 'warn' ? '⚠ ' : '✖ ') + m))
-      : h('li', { class: 'ok' }, '✓ Geen problemen gevonden. Klaar om te publiceren.')));
+    const checks = h('ul', { class: 'issues' });
+    const drawChecks = () => {
+      const issues = validate(s);
+      checks.replaceChildren(...(issues.length ? issues.map(([lvl, m]) => h('li', { class: lvl === 'warn' ? 'warn' : '' }, (lvl === 'warn' ? '⚠ ' : '✖ ') + m))
+        : [h('li', { class: 'ok' }, L('✓ Geen problemen gevonden. Klaar om te publiceren.'))]));
+    };
+    drawChecks(); refreshChecks = drawChecks;
+    root.append(checks);
 
     // flow
     root.append(h('h2', {}, 'Verhaalstructuur'));
